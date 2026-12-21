@@ -1,0 +1,4081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Expense App — Dashboard Header</title>
+  <style>
+    :root {
+      --bg-canvas: #E9E9EC;
+      --bg-app: #F4F4F4;
+      --pill-bg: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%);
+      --pill-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.045),
+        0 1px 3px rgba(0, 0, 0, 0.035);
+      --pill-shadow-pressed:
+        0 1px 4px rgba(0, 0, 0, 0.05);
+      --avatar-bg: radial-gradient(circle at 35% 28%, #EAEAEA 0%, #D8D8D8 100%);
+      --text-primary: #1D1D1F;
+      --text-avatar: #4A4A4D;
+      --icon-muted: #9E9EA3;
+      --card-stripe: #5E5E62;
+      --card-body: #C9C9CE;
+      --control-height: 48px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-canvas);
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Mobile Preview Shell (390 × 844) */
+    .phone-frame {
+      width: 390px;
+      height: 844px;
+      background: var(--bg-app);
+      border-radius: 48px;
+      corner-shape: squircle;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Status bar spacer (matches iOS 9:41 top area) */
+    .status-bar {
+      height: 54px;
+      padding: 16px 28px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* =========================================
+       DASHBOARD HEADER
+       ========================================= */
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px 14px;
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Shared soft dimensional pill button base (No outlines/borders) */
+    .pill-control {
+      height: var(--control-height);
+      background: var(--pill-bg);
+      border: none;
+      outline: none;
+      border-radius: 999px;
+      corner-shape: squircle;
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .pill-control:active {
+      transform: scale(0.97);
+      box-shadow: var(--pill-shadow-pressed);
+    }
+
+    /* Profile Dropdown */
+    .profile-btn {
+      padding: 4px 14px 4px 4px;
+      gap: 9px;
+    }
+
+    .avatar-ring {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      corner-shape: squircle;
+      background: var(--avatar-bg);
+      box-shadow:
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.7),
+        inset 0 -1.5px 3px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-avatar);
+      letter-spacing: -0.02em;
+    }
+
+    .chevron-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--icon-muted);
+      flex-shrink: 0;
+    }
+
+    /* New Trip Button */
+    .new-trip-btn {
+      padding: 0 20px;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .plus-icon {
+      width: 15px;
+      height: 15px;
+      color: var(--icon-muted);
+      flex-shrink: 0;
+    }
+
+    /* Wallet / Card Button */
+    .wallet-btn {
+      width: var(--control-height);
+      height: var(--control-height);
+      padding: 0;
+    }
+
+    .wallet-icon {
+      width: 22px;
+      height: 18px;
+      display: block;
+    }
+
+    /* =========================================
+       DASHBOARD HEADLINE & 3D 1p COIN
+       ========================================= */
+    .hero-headline {
+      padding: 28px 20px 0;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      user-select: none;
+    }
+
+    .hl-line {
+      display: block;
+      will-change: filter, opacity, transform;
+    }
+
+    .hl-muted {
+      color: #A2A2A6;
+      font-weight: 500;
+    }
+
+    .hl-dark {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .coin-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      vertical-align: -0.14em;
+      margin: 0 3px;
+      position: relative;
+      pointer-events: none;
+    }
+
+    .coin-slot canvas {
+      width: 44px !important;
+      height: 44px !important;
+      display: block;
+      position: relative;
+      z-index: 2;
+      background: transparent;
+    }
+
+    .coin-shadow {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(140, 95, 20, 0.28) 0%, rgba(140, 95, 20, 0) 72%);
+      z-index: 1;
+      will-change: transform, opacity;
+    }
+
+    /* =========================================
+       CURRENT TRIP SECTION
+       ========================================= */
+    .current-trip-section {
+      padding: 36px 20px 0;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0 2px 12px;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #6E6E73;
+    }
+
+    .section-meta {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.055em;
+      color: #9A9AA0;
+    }
+
+    .trip-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      padding: 13px 16px 13px 13px;
+      border: none;
+      outline: none;
+      border-radius: 26px;
+      corner-shape: squircle;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFCFD 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 10px 26px rgba(0, 0, 0, 0.045),
+        0 2px 6px rgba(0, 0, 0, 0.025);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .trip-card:active {
+      transform: scale(0.985);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 4px 12px rgba(0, 0, 0, 0.04),
+        0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .flag-well {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 15px;
+      corner-shape: squircle;
+      background: linear-gradient(180deg, #EFEFF1 0%, #F7F7F9 100%);
+      box-shadow:
+        inset 0 1.5px 3px rgba(0, 0, 0, 0.04),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .england-flag {
+      width: 30px;
+      height: 21px;
+      display: block;
+      border-radius: 4.5px;
+      box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.10),
+        0 0.5px 1px rgba(0, 0, 0, 0.06);
+    }
+
+    .trip-info {
+      flex: 1;
+      min-width: 0;
+      margin-left: 14px;
+    }
+
+    .trip-name {
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trip-day {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: #7A7A80;
+      margin-top: 3px;
+      line-height: 1.2;
+    }
+
+    .trip-balance {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+      margin-left: 10px;
+    }
+
+    .balance-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .balance-amount {
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .budget-ring {
+      width: 19px;
+      height: 19px;
+      display: block;
+      transform-origin: center center;
+    }
+
+    .balance-label {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 11px;
+      font-weight: 400;
+      color: #7A7A80;
+      margin-top: 3.5px;
+      line-height: 1.2;
+    }
+
+    .trip-chevron {
+      width: 15px;
+      height: 15px;
+      color: #A0A0A5;
+      margin-left: 12px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================
+       DESTINATION PASSPORT GRID (2-COLUMN)
+       ========================================= */
+    .phone-frame {
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .phone-frame::-webkit-scrollbar {
+      display: none;
+    }
+
+    .destinations-section {
+      padding: 20px 26px 26px;
+    }
+
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 18px;
+      row-gap: 18px;
+    }
+
+    .passport-card {
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .passport-card:active {
+      transform: scale(0.94);
+    }
+
+    .passport-visual {
+      width: 124px;
+      height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .passport-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      position: relative;
+      z-index: 2;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Match Milan's visible book size to Tokyo, Paris, and Amsterdam */
+    .passport-card--milan .passport-img {
+      transform: scale(0.955);
+      transform-origin: center center;
+    }
+
+    /* Crisp bottom-right drop shadow matching Paris & Amsterdam */
+    .passport-card--milan .passport-img,
+    .passport-card--tokyo .passport-img {
+      filter: drop-shadow(3px 6px 0.8px rgba(0, 0, 0, 0.22));
+    }
+
+    .passport-name {
+      margin-top: 2px;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .passport-date {
+      margin-top: 2px;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #8E8E93;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    /* =========================================
+       SCREEN MANAGEMENT & SCREEN 02 (BRISTOL)
+       ========================================= */
+    .screen {
+      position: relative;
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg-app);
+    }
+
+    .screen--hidden {
+      display: none;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px 14px;
+    }
+
+    .circle-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      corner-shape: squircle;
+      border: none;
+      outline: none;
+      background: var(--pill-bg);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .circle-icon-btn:active {
+      transform: scale(0.95);
+      box-shadow: var(--pill-shadow-pressed);
+    }
+
+    .detail-title-group {
+      text-align: center;
+      flex: 1;
+      padding: 0 10px;
+    }
+
+    .detail-title {
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .detail-dates {
+      margin-top: 3px;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #8E8E93;
+      text-transform: uppercase;
+    }
+
+    /* Available Today Hero Row */
+    .available-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px 24px;
+    }
+
+    .available-label {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #7A7A80;
+      text-transform: uppercase;
+    }
+
+    .available-amount {
+      margin-top: 6px;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 56px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .available-amount .currency {
+      color: #A2A2A6;
+      font-weight: 500;
+      margin-right: 1px;
+    }
+
+    .available-amount .digits {
+      color: var(--text-primary);
+    }
+
+    /* 3D England Travel Book (Big Ben + England Flag) */
+    .england-book-wrap {
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-7deg);
+      filter: drop-shadow(3px 8px 6px rgba(0, 0, 0, 0.14));
+      flex-shrink: 0;
+    }
+
+    /* Segmented Daily Budget Progress */
+    .daily-progress {
+      padding: 4px 22px 26px;
+    }
+
+    .segment-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3.5px;
+      height: 28px;
+    }
+
+    .seg-tick {
+      flex: 1;
+      height: 100%;
+      border-radius: 3px;
+      background: #E2E2E6;
+      transform-origin: bottom center;
+      will-change: transform, opacity, background-color;
+    }
+
+    .seg-tick--spent {
+      background: #22C55E;
+    }
+
+    .progress-labels {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 12.5px;
+      color: #6E6E73;
+    }
+
+    /* Budget Planner Card Wrapper */
+    .planner-card-wrap {
+      padding: 0 20px;
+    }
+
+    /* Recent Expenses */
+    .recent-expenses {
+      padding: 26px 22px 34px;
+    }
+
+    #screen-detail .section-title {
+      font-size: 13px;
+    }
+
+    #screen-detail .section-meta {
+      font-size: 11.5px;
+    }
+
+    .expense-list {
+      margin-top: 4px;
+    }
+
+    .expense-row {
+      display: flex;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .expense-row:last-child {
+      border-bottom: none;
+    }
+
+    .expense-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      flex-shrink: 0;
+      line-height: 1;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.08));
+    }
+
+    .expense-meta {
+      flex: 1;
+      min-width: 0;
+      margin-left: 12px;
+    }
+
+    .expense-name {
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 17.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.22;
+    }
+
+    .expense-sub {
+      margin-top: 2px;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: #8E8E93;
+      text-transform: uppercase;
+    }
+
+    .expense-amount {
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 18.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    /* =========================================
+       SCREEN 03: BUDGET PLANNER
+       ========================================= */
+    .planner-summary {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 16px 22px 22px;
+    }
+
+    .planner-summary-table {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 112px;
+      padding-bottom: 4px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .summary-row--divider {
+      padding-top: 8px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .summary-label {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 11.5px;
+      color: #8E8E93;
+    }
+
+    .summary-val {
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Ticket-Style Budget Card */
+    .ticket-wrap {
+      padding: 0 20px;
+    }
+
+    .ticket-card {
+      background: transparent;
+      border-radius: 28px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .ticket-top {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFCFD 100%);
+      border-radius: 28px 28px 18px 18px;
+      corner-shape: squircle;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 8px 20px rgba(0, 0, 0, 0.045);
+      padding: 18px 14px 16px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      position: relative;
+      z-index: 2;
+    }
+
+    .active-day-pill {
+      position: absolute;
+      top: -6px;
+      bottom: -6px;
+      left: 0;
+      width: calc(100% / 7);
+      border-radius: 18px;
+      corner-shape: squircle;
+      background: linear-gradient(180deg, #323236 0%, #1F1F22 100%);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .day-btn {
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 6px 0 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-family: inherit;
+      position: relative;
+      z-index: 2;
+      transition: color 0.2s ease;
+    }
+
+    .day-dow {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #8E8E93;
+      text-transform: uppercase;
+    }
+
+    .day-num {
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .day-indicator {
+      height: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #A0A0A6;
+    }
+
+    .day-btn.is-active .day-dow {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .day-btn.is-active .day-num {
+      color: #FFFFFF;
+    }
+
+    .day-dot-active {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 6px rgba(34, 197, 94, 0.75);
+    }
+
+    .day-dot-muted {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #D1D1D6;
+    }
+
+    /* Perforated Tear Line with Side Notches */
+    .ticket-perforation {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+    }
+
+    .ticket-perforation::before,
+    .ticket-perforation::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-app);
+    }
+
+    .ticket-perforation::before {
+      left: -9px;
+    }
+
+    .ticket-perforation::after {
+      right: -9px;
+    }
+
+    .ticket-dashed-line {
+      width: 100%;
+      height: 1px;
+      border-top: 1.5px dashed rgba(0, 0, 0, 0.09);
+    }
+
+    .ticket-bottom {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFCFD 100%);
+      border-radius: 18px 18px 28px 28px;
+      corner-shape: squircle;
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.05),
+        0 2px 6px rgba(0, 0, 0, 0.025);
+      padding: 14px 20px 20px;
+      transform-origin: top center;
+      position: relative;
+      z-index: 2;
+      will-change: transform, opacity;
+    }
+
+    .ticket-perforation {
+      position: relative;
+      height: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Flying peeled paper sheet overlay with realistic curled corner */
+    .flying-paper {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      border-radius: 18px;
+      background: linear-gradient(155deg, #FFFFFF 0%, #FAFAFC 56%, #EAEAEF 100%);
+      box-shadow:
+        0 20px 38px rgba(0, 0, 0, 0.16),
+        0 6px 14px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 24px;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #1D1D1F;
+      transform-origin: top center;
+      overflow: hidden;
+      will-change: transform, opacity, left, top, width, height;
+    }
+
+    .flying-paper::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, #F5F5F8 0%, #E0E0E6 52%, rgba(0, 0, 0, 0.12) 100%);
+      border-radius: 12px 0 0 0;
+      box-shadow: -3px -3px 8px rgba(0, 0, 0, 0.09);
+      opacity: var(--curl-opacity, 1);
+    }
+
+    .ticket-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ticket-date-title {
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .ticket-day-badge {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #8E8E93;
+      text-transform: uppercase;
+    }
+
+    .ticket-detail-body {
+      margin-top: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .ticket-big-amount {
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .ticket-sub-label {
+      margin-top: 5px;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 11px;
+      color: #8E8E93;
+    }
+
+    .ticket-right-col {
+      text-align: right;
+    }
+
+    .ticket-spent-val {
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Coming Up Mini 3D Calendars */
+    .coming-up-section {
+      padding: 26px 20px 10px;
+    }
+
+    .mini-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .mini-cal-card {
+      position: relative;
+      height: 112px;
+      border-radius: 22px;
+      corner-shape: squircle;
+      background: linear-gradient(180deg, #FFFFFF 0%, #EFEFF2 100%);
+      box-shadow:
+        0 4px 0 #D5D5DC,
+        0 10px 18px rgba(0, 0, 0, 0.08),
+        0 2px 4px rgba(0, 0, 0, 0.04);
+      overflow: visible;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      padding: 0;
+      display: block;
+      font-family: inherit;
+      perspective: 450px;
+      transition: transform 0.15s ease;
+    }
+
+    .mini-cal-card:active {
+      transform: scale(0.96);
+    }
+
+    .mini-cal-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      border-radius: 22px 22px 0 0;
+      corner-shape: squircle;
+      background: linear-gradient(180deg, #F39285 0%, #E26E60 72%, #D75E50 100%);
+      box-shadow:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.4),
+        inset 0 -2px 2px rgba(150, 42, 30, 0.24),
+        0 2px 4px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 6px;
+      z-index: 4;
+    }
+
+    /* Dimensional silver binding rings extending above the header */
+    .mini-cal-header::before,
+    .mini-cal-header::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      width: 7px;
+      height: 20px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #C8C8CE 0%, #FFFFFF 45%, #E8E8EC 72%, #B6B6BE 100%);
+      box-shadow:
+        0 3px 3px rgba(110, 30, 20, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    .mini-cal-header::before {
+      left: 20px;
+    }
+
+    .mini-cal-header::after {
+      right: 20px;
+    }
+
+    .mini-cal-month {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: rgba(88, 22, 16, 0.88);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .mini-cal-underlay {
+      position: absolute;
+      top: 36px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 0 0 22px 22px;
+      corner-shape: squircle;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #F6F6F9 0%, #ECECF0 100%);
+      z-index: 1;
+    }
+
+    .mini-cal-sheet {
+      position: absolute;
+      top: 36px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 0 0 22px 22px;
+      corner-shape: squircle;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F4F7 85%, #EAEAEF 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 2px;
+      transform-origin: top center;
+      backface-visibility: hidden;
+      z-index: 2;
+      will-change: transform, opacity;
+    }
+
+    .mini-cal-price {
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.05;
+    }
+
+    .mini-cal-day {
+      margin-top: 4px;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 10px;
+      color: #8E8E93;
+      line-height: 1;
+    }
+
+    /* Floating + Add Expense CTA */
+    .planner-cta-wrap {
+      padding: 24px 20px 30px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .primary-dark-btn {
+      height: 54px;
+      padding: 0 30px;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      background: linear-gradient(180deg, #3A3A3E 0%, #222225 100%);
+      box-shadow:
+        0 0 0 6px rgba(0, 0, 0, 0.065),
+        0 12px 24px rgba(0, 0, 0, 0.18),
+        0 3px 6px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .primary-dark-btn:active {
+      transform: scale(0.96);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    /* =========================================
+       SCREEN 04: ADD EXPENSE KEYPAD
+       ========================================= */
+    .adjust-budget-pill {
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      background: var(--pill-bg);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .adjust-budget-pill:active {
+      transform: scale(0.96);
+      box-shadow: var(--pill-shadow-pressed);
+    }
+
+    #screen-add-expense .circle-icon-btn {
+      border-radius: 50%;
+      corner-shape: round;
+    }
+
+    .category-row {
+      padding: 36px 24px 0;
+    }
+
+    .category-pill {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid #DCDCE0;
+      outline: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .category-pill:active {
+      transform: scale(0.96);
+      background: #E4E4E8;
+    }
+
+    .amount-entry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px 28px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .amount-display {
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 64px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      display: flex;
+      align-items: baseline;
+      min-height: 68px;
+    }
+
+    .amount-placeholder {
+      color: #ADADB2;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+
+    .amount-currency {
+      color: #A2A2A6;
+      font-weight: 500;
+      margin-right: 2px;
+    }
+
+    .amount-digits {
+      color: var(--text-primary);
+    }
+
+    .left-today-col {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .left-today-label {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #8E8E93;
+      text-transform: uppercase;
+    }
+
+    .left-today-val {
+      margin-top: 4px;
+      height: 26px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      min-width: 72px;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .odo-slot {
+      display: inline-block;
+      will-change: transform, opacity;
+      white-space: nowrap;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 12px;
+      column-gap: 12px;
+      padding: 28px 28px 20px;
+    }
+
+    .key-btn {
+      height: 64px;
+      border: none;
+      outline: none;
+      background: transparent;
+      border-radius: 20px;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 29px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease, background-color 0.12s ease;
+    }
+
+    .key-btn:active {
+      transform: scale(0.88);
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    /* =========================================
+       SCREEN 05: ADJUST BUDGETS (3D COIN STACKS)
+       ========================================= */
+    #screen-adjust .circle-icon-btn {
+      border-radius: 50%;
+      corner-shape: round;
+    }
+
+    .adjust-headline-wrap {
+      padding: 8px 24px 0;
+      text-align: center;
+    }
+
+    .adjust-headline {
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+      color: var(--text-primary);
+      min-height: 56px;
+    }
+
+    .adjust-sublabel {
+      margin-top: 14px;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #9A9AA0;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .coin-stacks-stage {
+      position: relative;
+      width: 100%;
+      height: 224px;
+      margin-top: 30px;
+    }
+
+    .coin-stacks-stage canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    .stack-labels-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 0 24px;
+      text-align: center;
+      margin-top: -18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stack-amount-overlay {
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      pointer-events: none;
+    }
+
+    .stack-amt-col {
+      position: relative;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .stack-amt {
+      position: absolute;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1;
+      transition: bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stack-amt--today {
+      color: #16A34A;
+    }
+
+    .stack-date-label {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #8E8E93;
+      text-transform: uppercase;
+    }
+
+    .stack-date-label--today {
+      color: #16A34A;
+      font-weight: 600;
+    }
+
+    /* Custom 1p Gold Coin Slider */
+    .split-slider-wrap {
+      padding: 24px 28px 18px;
+    }
+
+    .split-track-area {
+      position: relative;
+      height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .split-track-bg {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #E2E2E6;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .split-track-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #18C959 0%, #22C55E 100%);
+    }
+
+    .split-thumb-coin {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #FFF0A3 0%, #F4C03D 52%, #C98B0F 100%);
+      box-shadow:
+        0 4px 10px rgba(155, 100, 10, 0.35),
+        inset 0 2px 3px rgba(255, 255, 255, 0.65),
+        inset 0 -2px 3px rgba(120, 72, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: #8E5505;
+      text-shadow: 0 1px 0 rgba(255, 240, 160, 0.75);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .split-range-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 5;
+      margin: 0;
+    }
+
+    .split-ruler {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-top: -2px;
+      padding: 0 4px;
+    }
+
+    .ruler-tick {
+      width: 1.5px;
+      height: 6px;
+      background: #C9C9CE;
+      border-radius: 1px;
+    }
+
+    .ruler-tick--tall {
+      height: 11px;
+      background: #A0A0A6;
+    }
+
+    .split-labels-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #8E8E93;
+      text-transform: uppercase;
+    }
+
+    .split-labels-row span.is-active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .adjust-summary-row {
+      display: flex;
+      align-items: center;
+      padding: 16px 26px 10px;
+      margin-top: 4px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    /* =========================================
+       SCREEN 06: EXPENSE REVIEW & CONFIRMATION
+       ========================================= */
+    .confirm-hero {
+      padding: 46px 24px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .confirm-badge-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .confirm-emoji {
+      font-size: 58px;
+      line-height: 1;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.1));
+    }
+
+    .confirm-check-dot {
+      position: absolute;
+      right: 0;
+      bottom: 2px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #18C959;
+      box-shadow: 0 0 0 3px #FFFFFF, 0 4px 10px rgba(24, 201, 89, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    .confirm-title {
+      margin-top: 16px;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .confirm-subtitle {
+      margin-top: 6px;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 12px;
+      color: #8E8E93;
+    }
+
+    .confirm-balance-section {
+      padding: 36px 24px 28px;
+      text-align: center;
+    }
+
+    .confirm-balance-label {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #8E8E93;
+      text-transform: uppercase;
+    }
+
+    .confirm-balance-row {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 64px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .confirm-balance-row .currency {
+      color: #A2A2A6;
+      font-weight: 500;
+      margin-right: 2px;
+    }
+
+    .confirm-cal-wrap {
+      padding: 6px 22px 0;
+      position: relative;
+    }
+
+    .confirm-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      position: relative;
+    }
+
+    .confirm-cal-slot {
+      position: relative;
+    }
+
+    .transfer-tag {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 11px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #16A34A;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    .confirm-redist-caption {
+      margin-top: 20px;
+      text-align: center;
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 11.5px;
+      color: #7A7A80;
+    }
+
+    .confirm-trip-row {
+      margin-top: 32px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .confirm-trip-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .confirm-trip-right {
+      font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, monospace;
+      font-size: 11.5px;
+      color: #8E8E93;
+    }
+
+    .confirm-actions {
+      padding: 18px 24px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .confirm-secondary-btn {
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'PolySans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: #6E6E73;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 4px 12px;
+      transition: opacity 0.15s ease;
+    }
+
+    .confirm-secondary-btn:active {
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-frame" aria-label="Travel Expense App">
+    <!-- Status Bar -->
+    <div class="status-bar" aria-hidden="true">
+      <span>9:41</span>
+      <div class="status-icons">
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+          <rect x="0" y="7" width="3" height="5" rx="1" />
+          <rect x="4.5" y="4.5" width="3" height="7.5" rx="1" />
+          <rect x="9" y="2" width="3" height="10" rx="1" />
+          <rect x="13.5" y="0" width="3" height="12" rx="1" opacity="0.28" />
+        </svg>
+        <svg width="24" height="12" viewBox="0 0 24 12" fill="currentColor">
+          <rect x="0" y="1" width="21" height="10" rx="3" opacity="0.28" />
+          <rect x="2" y="3" width="15" height="6" rx="1.5" />
+          <rect x="22" y="4" width="2" height="4" rx="1" opacity="0.4" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Screen 01: Home Dashboard -->
+    <div class="screen" id="screen-home">
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+      <!-- Profile Dropdown -->
+      <button
+        type="button"
+        class="pill-control profile-btn"
+        aria-label="Open profile menu"
+        onclick="this.blur()"
+      >
+        <span class="avatar-ring">S</span>
+        <svg
+          class="chevron-icon"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3.5 6L8 10.5L12.5 6"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+
+      <!-- Right Action Buttons -->
+      <div class="header-actions">
+        <button
+          type="button"
+          class="pill-control new-trip-btn"
+          aria-label="Create new trip"
+          onclick="this.blur()"
+        >
+          <svg
+            class="plus-icon"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 2.5V13.5M2.5 8H13.5"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>New trip</span>
+        </button>
+
+        <button
+          type="button"
+          class="pill-control wallet-btn"
+          aria-label="Open wallet and cards"
+          onclick="this.blur()"
+        >
+          <svg
+            class="wallet-icon"
+            viewBox="0 0 24 19"
+            fill="none"
+            aria-hidden="true"
+          >
+            <!-- Card base -->
+            <rect x="1" y="1" width="22" height="17" rx="3.2" fill="var(--card-body)" />
+            <!-- Top magnetic stripe -->
+            <path
+              d="M1 4.2C1 2.43269 2.43269 1 4.2 1H19.8C21.5673 1 23 2.43269 23 4.2V6.2H1V4.2Z"
+              fill="var(--card-stripe)"
+            />
+            <!-- Bottom-right card chip/accent -->
+            <rect x="15.2" y="12.2" width="4.4" height="2.4" rx="1.2" fill="var(--card-stripe)" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dashboard Headline with Inline 3D 1p Coin -->
+    <h1 class="hero-headline" id="hero-headline" aria-label="Track travel expenses, down to the last 1p penny.">
+      <span class="hl-line hl-muted">Track travel</span>
+      <span class="hl-line">
+        <span class="hl-muted">expenses,</span> <span class="hl-dark">down</span>
+      </span>
+      <span class="hl-line">
+        <span class="hl-dark">to the last</span>
+        <span class="coin-slot" id="coin-slot" aria-hidden="true">
+          <span class="coin-shadow" id="coin-shadow"></span>
+        </span>
+        <span class="hl-dark">penny.</span>
+      </span>
+    </h1>
+
+    <!-- Current Trip Section -->
+    <section class="current-trip-section" aria-label="Current Trip">
+      <div class="section-header-row">
+        <span class="section-title">CURRENT TRIP</span>
+        <span class="section-meta">£334 LEFT ON TRIP</span>
+      </div>
+
+      <button type="button" class="trip-card" id="open-bristol-btn" aria-label="Open Bristol, England trip details" onclick="this.blur()">
+        <!-- Recessed England Flag Well -->
+        <span class="flag-well" aria-hidden="true">
+          <svg class="england-flag" viewBox="0 0 30 21" fill="none">
+            <defs>
+              <linearGradient id="flagGloss" x1="0" y1="0" x2="0" y2="21" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32" />
+                <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0" />
+                <stop offset="100%" stop-color="#000000" stop-opacity="0.08" />
+              </linearGradient>
+              <clipPath id="flagClip">
+                <rect width="30" height="21" rx="4.5" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#flagClip)">
+              <rect width="30" height="21" fill="#FAFAFB" />
+              <rect x="12.75" y="0" width="4.5" height="21" fill="#E61E2A" />
+              <rect x="0" y="8.25" width="30" height="4.5" fill="#E61E2A" />
+              <rect width="30" height="21" fill="url(#flagGloss)" />
+            </g>
+          </svg>
+        </span>
+
+        <!-- Trip Name & Day -->
+        <span class="trip-info">
+          <span class="trip-name" style="display:block;">Bristol, England</span>
+          <span class="trip-day" style="display:block;">Day 4 of 7</span>
+        </span>
+
+        <!-- Balance & Segmented Budget Ring -->
+        <span class="trip-balance">
+          <span class="balance-top">
+            <span class="balance-amount">£64</span>
+            <svg class="budget-ring" id="budget-ring" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <!-- 6 rounded arc segments (5 green active, 1 soft grey remaining) -->
+              <circle cx="12" cy="12" r="8.5" stroke="#18C959" stroke-width="2.6" stroke-linecap="round"
+                stroke-dasharray="5.9 3.0" stroke-dashoffset="1.2" />
+              <path d="M5.4 16.9 A8.5 8.5 0 0 1 4.2 11.4" stroke="#E2E2E6" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="balance-label">Left today</span>
+        </span>
+
+        <!-- Right Chevron -->
+        <svg class="trip-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- Destination Passport Grid (2-Column) -->
+    <section class="destinations-section" aria-label="Travel Destinations">
+      <div class="destinations-grid">
+        <button type="button" class="passport-card passport-card--milan" aria-label="Milan, Italy, July 2025" onclick="this.blur()">
+          <span class="passport-visual">
+            <img class="passport-img" src="./assets/passport-milan.png?v=4" alt="Milan, Italy 3D green passport with pizza, cheese, and Italian flag" />
+          </span>
+          <span class="passport-name">Milan, Italy</span>
+          <span class="passport-date">JUL 2025</span>
+        </button>
+
+        <button type="button" class="passport-card passport-card--tokyo" aria-label="Tokyo, Japan, January 2026" onclick="this.blur()">
+          <span class="passport-visual">
+            <img class="passport-img" src="./assets/passport-tokyo.png?v=4" alt="Tokyo, Japan 3D light grey passport with cherry blossoms, koi fish, and Japanese flag" />
+          </span>
+          <span class="passport-name">Tokyo, Japan</span>
+          <span class="passport-date">JAN 2026</span>
+        </button>
+
+        <button type="button" class="passport-card" aria-label="Paris, France, August 2025" onclick="this.blur()">
+          <span class="passport-visual">
+            <img class="passport-img" src="./assets/passport-paris.png?v=4" alt="Paris, France 3D deep blue passport with Eiffel Tower, croissant, and French flag" />
+          </span>
+          <span class="passport-name">Paris, France</span>
+          <span class="passport-date">AUG 2025</span>
+        </button>
+
+        <button type="button" class="passport-card" aria-label="Amsterdam, NL, August 2025" onclick="this.blur()">
+          <span class="passport-visual">
+            <img class="passport-img" src="./assets/passport-amsterdam.png?v=4" alt="Amsterdam, NL 3D blue passport with windmill, flower, and Dutch flag" />
+          </span>
+          <span class="passport-name">Amsterdam, NL</span>
+          <span class="passport-date">AUG 2025</span>
+        </button>
+      </div>
+    </section>
+    </div>
+
+    <!-- Screen 02: Bristol Trip Details -->
+    <div class="screen screen--hidden" id="screen-detail" aria-label="Bristol, England Trip Details">
+      <!-- Header -->
+      <header class="detail-header">
+        <button type="button" class="circle-icon-btn" id="back-to-home-btn" aria-label="Back to Home" onclick="this.blur()">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div class="detail-title-group">
+          <div class="detail-title">Bristol, England</div>
+          <div class="detail-dates">JUN 9–15, 2026</div>
+        </div>
+
+        <button type="button" class="circle-icon-btn" aria-label="Trip options" onclick="this.blur()">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <circle cx="4" cy="9" r="1.4" />
+            <circle cx="9" cy="9" r="1.4" />
+            <circle cx="14" cy="9" r="1.4" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Available Today Hero -->
+      <section class="available-hero">
+        <div>
+          <div class="available-label">AVAILABLE TODAY</div>
+          <div class="available-amount" id="detail-balance">
+            <span class="currency">£</span><span class="digits" id="detail-balance-num">64</span>
+          </div>
+        </div>
+
+        <!-- 3D Grey England Travel Book (Big Ben + England Flag) -->
+        <div class="england-book-wrap" id="england-book" aria-hidden="true">
+          <svg width="108" height="114" viewBox="0 0 108 114" fill="none">
+            <defs>
+              <linearGradient id="ukCover" x1="12" y1="8" x2="92" y2="108" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E2E2E6" />
+                <stop offset="48%" stop-color="#CFD0D5" />
+                <stop offset="100%" stop-color="#BCBDC3" />
+              </linearGradient>
+              <linearGradient id="ukSpine" x1="8" y1="0" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C2C3C8" />
+                <stop offset="50%" stop-color="#DFE0E4" />
+                <stop offset="100%" stop-color="#B9BAC0" />
+              </linearGradient>
+            </defs>
+            <!-- White page block peeking on right -->
+            <rect x="20" y="9" width="80" height="96" rx="18" fill="#F4F4F6" />
+            <rect x="20" y="13" width="76" height="88" rx="15" fill="#FFFFFF" />
+            <!-- Hardcover body -->
+            <rect x="10" y="7" width="82" height="100" rx="18" fill="url(#ukCover)" />
+            <!-- Left rounded spine groove -->
+            <path d="M10 25C10 15.0589 18.0589 7 28 7V107C18.0589 107 10 98.9411 10 89V25Z" fill="url(#ukSpine)" />
+            <line x1="25" y1="12" x2="25" y2="102" stroke="#AEAFB6" stroke-width="1.2" opacity="0.7" />
+            <!-- Dashed empty stamp circle (top right) -->
+            <circle cx="67" cy="34" r="14" stroke="#8F9198" stroke-width="1.6" stroke-dasharray="3.5 3.5" fill="none" />
+            <!-- Big Ben 3D sticker -->
+            <g transform="translate(27, 29)">
+              <polygon points="15,0 19,12 11,12" fill="#9A9DA6" />
+              <rect x="9" y="12" width="12" height="7" rx="1.5" fill="#E3B330" />
+              <rect x="7" y="19" width="16" height="18" rx="2" fill="#F2C84B" />
+              <rect x="7" y="19" width="16" height="18" rx="2" stroke="#C9971A" stroke-width="0.9" />
+              <!-- Clock face -->
+              <circle cx="15" cy="28" r="5.2" fill="#FFF9E6" stroke="#B68714" stroke-width="1" />
+              <line x1="15" y1="28" x2="15" y2="24.8" stroke="#3A3A3D" stroke-width="1.2" stroke-linecap="round" />
+              <line x1="15" y1="28" x2="17.6" y2="29.4" stroke="#3A3A3D" stroke-width="1.2" stroke-linecap="round" />
+              <!-- Lower tower shaft -->
+              <rect x="8" y="37" width="14" height="22" rx="1.5" fill="#E8BB3A" />
+              <line x1="11.5" y1="40" x2="11.5" y2="56" stroke="#C49217" stroke-width="1.2" />
+              <line x1="15" y1="40" x2="15" y2="56" stroke="#C49217" stroke-width="1.2" />
+              <line x1="18.5" y1="40" x2="18.5" y2="56" stroke="#C49217" stroke-width="1.2" />
+            </g>
+            <!-- White-framed England flag patch (bottom right) -->
+            <g transform="translate(51, 70)">
+              <rect width="32" height="23" rx="6" fill="#FFFFFF" filter="drop-shadow(0 2px 3px rgba(0,0,0,0.12))" />
+              <rect x="3" y="3" width="26" height="17" rx="3.5" fill="#FAFAFB" />
+              <rect x="13.8" y="3" width="4.4" height="17" fill="#E61E2A" />
+              <rect x="3" y="9.3" width="26" height="4.4" fill="#E61E2A" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Daily Budget Progress -->
+      <section class="daily-progress" aria-label="Daily budget progress">
+        <div class="segment-bar" id="detail-segment-bar"></div>
+        <div class="progress-labels">
+          <span>£26 of £90 spent</span>
+          <span>£64 left today</span>
+        </div>
+      </section>
+
+      <!-- Budget Planner Card -->
+      <div class="planner-card-wrap">
+        <button type="button" class="trip-card" id="open-planner-btn" aria-label="Open Budget Planner" onclick="this.blur()">
+          <span class="flag-well" aria-hidden="true">
+            <!-- Dimensional gold coin stack icon -->
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <ellipse cx="18" cy="20" rx="6.5" ry="2.8" fill="#C98D14" />
+              <rect x="11.5" y="16" width="13" height="4" fill="#E8B22C" />
+              <ellipse cx="18" cy="16" rx="6.5" ry="2.8" fill="#F6CE55" />
+              <ellipse cx="18" cy="12" rx="6.5" ry="2.8" fill="#C98D14" />
+              <rect x="11.5" y="8.5" width="13" height="3.5" fill="#E8B22C" />
+              <ellipse cx="18" cy="8.5" rx="6.5" ry="2.8" fill="#FFE07A" />
+              <ellipse cx="10.5" cy="21.5" rx="6" ry="2.6" fill="#C98D14" />
+              <rect x="4.5" y="18" width="12" height="3.5" fill="#E8B22C" />
+              <ellipse cx="10.5" cy="18" rx="6" ry="2.6" fill="#FFD966" />
+            </svg>
+          </span>
+
+          <span class="trip-info">
+            <span class="trip-name" style="display:block;">Budget Planner</span>
+            <span class="trip-day" style="display:block;">Day 4 of 7</span>
+          </span>
+
+          <span class="trip-balance">
+            <span class="balance-top">
+              <span class="balance-amount">£334</span>
+              <svg class="budget-ring" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" stroke="#18C959" stroke-width="2.6" stroke-linecap="round"
+                  stroke-dasharray="5.9 3.0" stroke-dashoffset="1.2" />
+                <path d="M5.4 16.9 A8.5 8.5 0 0 1 4.2 11.4" stroke="#E2E2E6" stroke-width="2.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="balance-label">Left on trip</span>
+          </span>
+
+          <svg class="trip-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Recent Expenses -->
+      <section class="recent-expenses" aria-label="Recent Expenses">
+        <div class="section-header-row">
+          <span class="section-title">RECENT EXPENSES</span>
+          <span class="section-meta">TODAY, JUN 12</span>
+        </div>
+
+        <div class="expense-list">
+          <div class="expense-row">
+            <span class="expense-icon" aria-hidden="true">☕</span>
+            <span class="expense-meta">
+              <span class="expense-name" style="display:block;">Coffee</span>
+              <span class="expense-sub" style="display:block;">FOOD &amp; DRINKS · 9:15 AM</span>
+            </span>
+            <span class="expense-amount">£4</span>
+          </div>
+
+          <div class="expense-row">
+            <span class="expense-icon" aria-hidden="true">🚕</span>
+            <span class="expense-meta">
+              <span class="expense-name" style="display:block;">Taxi</span>
+              <span class="expense-sub" style="display:block;">TRANSPORT · 12:40 PM</span>
+            </span>
+            <span class="expense-amount">£12</span>
+          </div>
+
+          <div class="expense-row">
+            <span class="expense-icon" aria-hidden="true">🥑</span>
+            <span class="expense-meta">
+              <span class="expense-name" style="display:block;">Avocado</span>
+              <span class="expense-sub" style="display:block;">FRUITS · 11:40 AM</span>
+            </span>
+            <span class="expense-amount">£3</span>
+          </div>
+
+          <div class="expense-row">
+            <span class="expense-icon" aria-hidden="true">💊</span>
+            <span class="expense-meta">
+              <span class="expense-name" style="display:block;">Pharmacy</span>
+              <span class="expense-sub" style="display:block;">HEALTHCARE · 2:10 PM</span>
+            </span>
+            <span class="expense-amount">£3</span>
+          </div>
+
+          <div class="expense-row">
+            <span class="expense-icon" aria-hidden="true">🛍️</span>
+            <span class="expense-meta">
+              <span class="expense-name" style="display:block;">Souvenir</span>
+              <span class="expense-sub" style="display:block;">SHOPPING · 3:45 PM</span>
+            </span>
+            <span class="expense-amount">£4</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Screen 03: Budget Planner -->
+    <div class="screen screen--hidden" id="screen-planner" aria-label="Budget Planner">
+      <!-- Header -->
+      <header class="detail-header">
+        <button type="button" class="circle-icon-btn" id="back-to-detail-btn" aria-label="Back to Bristol Trip Details" onclick="this.blur()">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div class="detail-title-group">
+          <div class="detail-title">Budget Planner</div>
+        </div>
+
+        <button type="button" class="circle-icon-btn" aria-label="Planner options" onclick="this.blur()">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <circle cx="4" cy="9" r="1.4" />
+            <circle cx="9" cy="9" r="1.4" />
+            <circle cx="14" cy="9" r="1.4" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Summary Header -->
+      <section class="planner-summary">
+        <div>
+          <div class="available-label">LEFT ON TRIP</div>
+          <div class="available-amount" style="font-size: 48px;">
+            <span class="currency">£</span><span class="digits">334</span>
+          </div>
+        </div>
+
+        <div class="planner-summary-table">
+          <div class="summary-row">
+            <span class="summary-label">Budget</span>
+            <span class="summary-val">£630</span>
+          </div>
+          <div class="summary-row summary-row--divider">
+            <span class="summary-label">Spent</span>
+            <span class="summary-val">£296</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ticket-Style Weekly Selector Card -->
+      <section class="ticket-wrap" aria-label="Weekly budget selector">
+        <div class="ticket-card">
+          <div class="ticket-top">
+            <div class="days-grid" id="planner-days-grid">
+              <div class="active-day-pill" id="active-day-pill"></div>
+            </div>
+          </div>
+
+          <div class="ticket-perforation" aria-hidden="true">
+            <div class="ticket-dashed-line"></div>
+          </div>
+
+          <div class="ticket-bottom" id="ticket-bottom-content">
+            <div class="ticket-detail-head">
+              <span class="ticket-date-title" id="ticket-date-title">Today, June 12</span>
+              <span class="ticket-day-badge" id="ticket-day-badge">DAY 4 OF 7</span>
+            </div>
+            <div class="ticket-detail-body">
+              <div>
+                <div class="ticket-big-amount" id="ticket-big-amount">£64</div>
+                <div class="ticket-sub-label" id="ticket-sub-label">Available</div>
+              </div>
+              <div class="ticket-right-col">
+                <div class="ticket-spent-val" id="ticket-spent-val">£26 spent</div>
+                <div class="ticket-sub-label" id="ticket-daily-budget">£90 daily budget</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coming Up Mini 3D Calendars -->
+      <section class="coming-up-section" aria-label="Coming up daily budgets">
+        <div class="section-header-row" style="padding: 0 2px 10px;">
+          <span class="section-title">COMING UP</span>
+          <span class="section-meta">£270 PLANNED</span>
+        </div>
+
+        <div class="mini-cal-grid">
+          <button type="button" class="mini-cal-card" data-day-index="4" aria-label="Select Saturday June 13">
+            <div class="mini-cal-header"><span class="mini-cal-month">JUN 13</span></div>
+            <div class="mini-cal-underlay">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="14" stroke="#18C959" stroke-width="2.5" stroke-dasharray="4.5 3.2" stroke-linecap="round" />
+                <path d="M12.5 18.2L16.3 22L23.5 14.5" stroke="#18C959" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="mini-cal-sheet" id="cal-sheet-4">
+              <div class="mini-cal-price">£90</div>
+              <div class="mini-cal-day">Saturday</div>
+            </div>
+          </button>
+
+          <button type="button" class="mini-cal-card" data-day-index="5" aria-label="Select Sunday June 14">
+            <div class="mini-cal-header"><span class="mini-cal-month">JUN 14</span></div>
+            <div class="mini-cal-underlay">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="14" stroke="#18C959" stroke-width="2.5" stroke-dasharray="4.5 3.2" stroke-linecap="round" />
+                <path d="M12.5 18.2L16.3 22L23.5 14.5" stroke="#18C959" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="mini-cal-sheet" id="cal-sheet-5">
+              <div class="mini-cal-price">£90</div>
+              <div class="mini-cal-day">Sunday</div>
+            </div>
+          </button>
+
+          <button type="button" class="mini-cal-card" data-day-index="6" aria-label="Select Monday June 15">
+            <div class="mini-cal-header"><span class="mini-cal-month">JUN 15</span></div>
+            <div class="mini-cal-underlay">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="14" stroke="#18C959" stroke-width="2.5" stroke-dasharray="4.5 3.2" stroke-linecap="round" />
+                <path d="M12.5 18.2L16.3 22L23.5 14.5" stroke="#18C959" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="mini-cal-sheet" id="cal-sheet-6">
+              <div class="mini-cal-price">£90</div>
+              <div class="mini-cal-day">Monday</div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Floating + Add Expense CTA -->
+      <div class="planner-cta-wrap">
+        <button type="button" class="primary-dark-btn" id="open-add-expense-btn" onclick="this.blur()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5V13.5M2.5 8H13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span>Add Expense</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Screen 04: Add Expense Keypad -->
+    <div class="screen screen--hidden" id="screen-add-expense" aria-label="Add Expense">
+      <header class="detail-header">
+        <button type="button" class="circle-icon-btn" id="back-to-planner-btn" aria-label="Back to Budget Planner" onclick="this.blur()">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button type="button" class="adjust-budget-pill" id="open-adjust-btn" onclick="this.blur()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 5H13.5M2.5 11H13.5" stroke="#8E8E93" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="6" cy="5" r="2" fill="#FFFFFF" stroke="#8E8E93" stroke-width="1.6" />
+            <circle cx="10.5" cy="11" r="2" fill="#FFFFFF" stroke="#8E8E93" stroke-width="1.6" />
+          </svg>
+          <span>Adjust Budget</span>
+        </button>
+      </header>
+
+      <div class="category-row">
+        <button type="button" class="category-pill" id="category-pill-btn" onclick="this.blur()">
+          <span id="cat-emoji">🍕</span>
+          <span id="cat-label">Foods &amp; Drinks</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6L8 10L12 6" stroke="#8E8E93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="amount-entry-row">
+        <div class="amount-display" id="amount-display">
+          <span class="amount-placeholder">GBP</span>
+        </div>
+        <div class="left-today-col">
+          <div class="left-today-label">LEFT TODAY</div>
+          <div class="left-today-val" id="left-today-val">-</div>
+        </div>
+      </div>
+
+      <div class="keypad-grid" id="expense-keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn" data-key=".">.</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn" data-key="back" aria-label="Backspace">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="planner-cta-wrap" style="padding-top: 26px;">
+        <button type="button" class="primary-dark-btn" id="save-expense-btn" style="padding: 0 36px;" onclick="this.blur()">
+          <span>Save Expense</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Screen 05: Adjust Budgets (3D Coin Stack Split Slider) -->
+    <div class="screen screen--hidden" id="screen-adjust" aria-label="Adjust Budgets">
+      <header class="detail-header">
+        <button type="button" class="circle-icon-btn" id="back-to-expense-btn" aria-label="Back to Add Expense" onclick="this.blur()">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div class="detail-title-group">
+          <div class="detail-title">Adjust Budgets</div>
+        </div>
+
+        <button type="button" class="circle-icon-btn" aria-label="Budget options" onclick="this.blur()">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <circle cx="4" cy="9" r="1.4" />
+            <circle cx="9" cy="9" r="1.4" />
+            <circle cx="14" cy="9" r="1.4" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="adjust-headline-wrap">
+        <div class="adjust-headline" id="adjust-headline">Pay £48<br />from today’s budget</div>
+      </div>
+
+      <div class="adjust-sublabel">AVAILABLE AFTER SAVING</div>
+
+      <!-- 4 Real Three.js 3D Coin Stacks (Gold + Silver with physical flying transfers) -->
+      <div class="coin-stacks-stage" id="coin-stacks-stage">
+        <div class="stack-amount-overlay">
+          <div class="stack-amt-col"><span class="stack-amt stack-amt--today" id="stack-amt-0" style="bottom: 62px;">£16</span></div>
+          <div class="stack-amt-col"><span class="stack-amt" id="stack-amt-1" style="bottom: 162px;">£90</span></div>
+          <div class="stack-amt-col"><span class="stack-amt" id="stack-amt-2" style="bottom: 162px;">£90</span></div>
+          <div class="stack-amt-col"><span class="stack-amt" id="stack-amt-3" style="bottom: 162px;">£90</span></div>
+        </div>
+      </div>
+
+      <div class="stack-labels-row">
+        <span class="stack-date-label stack-date-label--today">TODAY</span>
+        <span class="stack-date-label">JUN 13</span>
+        <span class="stack-date-label">JUN 14</span>
+        <span class="stack-date-label">JUN 15</span>
+      </div>
+
+      <!-- Draggable 1p Gold Coin Slider -->
+      <div class="split-slider-wrap">
+        <div class="split-track-area">
+          <div class="split-track-bg">
+            <div class="split-track-fill" id="split-track-fill"></div>
+          </div>
+          <div class="split-thumb-coin" id="split-thumb-coin">1p</div>
+          <input type="range" min="0" max="12" step="1" value="0" class="split-range-input" id="split-range-input" aria-label="Split budget slider" />
+        </div>
+        <div class="split-ruler" id="split-ruler" aria-hidden="true"></div>
+        <div class="split-labels-row">
+          <span id="lbl-today-only" class="is-active">TODAY ONLY</span>
+          <span id="lbl-shared">SHARED</span>
+          <span id="lbl-even-split">EVEN SPLIT</span>
+        </div>
+      </div>
+
+      <!-- Expense Summary Row -->
+      <div class="adjust-summary-row">
+        <span class="expense-icon" aria-hidden="true" style="font-size: 28px; width: 38px; height: 38px;">🍕</span>
+        <span class="expense-meta">
+          <span class="expense-name" style="display:block;">Food &amp; Drinks</span>
+          <span class="expense-sub" style="display:block;">TODAY · JUN 12</span>
+        </span>
+        <span class="expense-amount">£48</span>
+      </div>
+
+      <div class="planner-cta-wrap" style="padding: 36px 20px 24px;">
+        <button type="button" class="primary-dark-btn" id="adjust-save-btn" style="padding: 0 36px;" onclick="this.blur()">
+          <span>Save Expense</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Screen 06: Expense Review & Confirmation -->
+    <div class="screen screen--hidden" id="screen-confirm" aria-label="Expense Review and Confirmation">
+      <div class="confirm-hero">
+        <div class="confirm-badge-wrap">
+          <span class="confirm-emoji" id="confirm-emoji" aria-hidden="true">🍕</span>
+          <span class="confirm-check-dot" id="confirm-check-dot" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+        <div class="confirm-title" id="confirm-title">£48 · Food &amp; Drinks</div>
+        <div class="confirm-subtitle" id="confirm-subtitle">Split evenly · Jun 12–15</div>
+      </div>
+
+      <div class="confirm-balance-section">
+        <div class="confirm-balance-label" id="confirm-balance-label">AVAILABLE NOW</div>
+        <div class="confirm-balance-row">
+          <span class="currency">£</span><span id="confirm-balance-num">64</span>
+        </div>
+      </div>
+
+      <div class="confirm-cal-wrap">
+        <div class="confirm-cal-grid">
+          <div class="confirm-cal-slot">
+            <span class="transfer-tag" id="transfer-tag-1">£12</span>
+            <div class="mini-cal-card" style="cursor: default;">
+              <div class="mini-cal-header"><span class="mini-cal-month">JUN 13</span></div>
+              <div class="mini-cal-sheet" style="z-index: 2;">
+                <div class="mini-cal-price" id="confirm-cal-price-1">£90</div>
+                <div class="mini-cal-day">Saturday</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="confirm-cal-slot">
+            <span class="transfer-tag" id="transfer-tag-2">£12</span>
+            <div class="mini-cal-card" style="cursor: default;">
+              <div class="mini-cal-header"><span class="mini-cal-month">JUN 14</span></div>
+              <div class="mini-cal-sheet" style="z-index: 2;">
+                <div class="mini-cal-price" id="confirm-cal-price-2">£90</div>
+                <div class="mini-cal-day">Sunday</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="confirm-cal-slot">
+            <span class="transfer-tag" id="transfer-tag-3">£12</span>
+            <div class="mini-cal-card" style="cursor: default;">
+              <div class="mini-cal-header"><span class="mini-cal-month">JUN 15</span></div>
+              <div class="mini-cal-sheet" style="z-index: 2;">
+                <div class="mini-cal-price" id="confirm-cal-price-3">£90</div>
+                <div class="mini-cal-day">Monday</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="confirm-redist-caption" id="confirm-redist-caption">Use £12 from each future day</div>
+      </div>
+
+      <div class="confirm-trip-row">
+        <span class="confirm-trip-left">
+          <svg width="24" height="17" viewBox="0 0 30 21" fill="none" style="border-radius: 3.5px; box-shadow: 0 1px 3px rgba(0,0,0,0.12);" aria-hidden="true">
+            <rect width="30" height="21" fill="#FAFAFB" />
+            <rect x="12.75" y="0" width="4.5" height="21" fill="#E61E2A" />
+            <rect x="0" y="8.25" width="30" height="4.5" fill="#E61E2A" />
+          </svg>
+          <span>Bristol, England</span>
+        </span>
+        <span class="confirm-trip-right" id="confirm-trip-left">£334 left on trip</span>
+      </div>
+
+      <div class="confirm-actions">
+        <button type="button" class="primary-dark-btn" id="confirm-primary-btn" style="padding: 0 42px; min-width: 190px;" onclick="this.blur()">
+          <span id="confirm-primary-label">Save Expense</span>
+        </button>
+        <button type="button" class="confirm-secondary-btn" id="confirm-secondary-btn" onclick="this.blur()">
+          <span id="confirm-secondary-label">Cancel</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Three.js & GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    (function initCoinAndHeadline() {
+      const slot = document.getElementById('coin-slot');
+      const shadowEl = document.getElementById('coin-shadow');
+      if (!slot) return;
+
+      // Renderer (transparent background, crisp retina scaling)
+      const size = 44;
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
+      renderer.setSize(size, size);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.02;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      slot.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+
+      // Camera
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      camera.position.set(0, 0, 4.3);
+
+      // Procedural studio environment map for warm metallic gold reflections
+      const envCanvas = document.createElement('canvas');
+      envCanvas.width = 256;
+      envCanvas.height = 128;
+      const ectx = envCanvas.getContext('2d');
+      const grad = ectx.createLinearGradient(0, 0, 0, 128);
+      grad.addColorStop(0.0, '#FFFDF2');
+      grad.addColorStop(0.32, '#FFE599');
+      grad.addColorStop(0.55, '#F0B93A');
+      grad.addColorStop(0.8, '#9A6B12');
+      grad.addColorStop(1.0, '#4A3106');
+      ectx.fillStyle = grad;
+      ectx.fillRect(0, 0, 256, 128);
+      // Softbox highlights
+      ectx.fillStyle = 'rgba(255,255,255,0.95)';
+      ectx.fillRect(28, 12, 60, 24);
+      ectx.fillStyle = 'rgba(255,250,220,0.85)';
+      ectx.fillRect(160, 18, 52, 22);
+      ectx.fillStyle = 'rgba(255,235,170,0.65)';
+      ectx.fillRect(85, 68, 90, 16);
+
+      const envTex = new THREE.CanvasTexture(envCanvas);
+      envTex.mapping = THREE.EquirectangularReflectionMapping;
+      envTex.colorSpace = THREE.SRGBColorSpace;
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromEquirectangular(envTex).texture;
+      envTex.dispose();
+      pmrem.dispose();
+
+      // Lighting rig (balanced so reflections never wash out "1p")
+      const ambient = new THREE.AmbientLight(0xffe8b0, 0.55);
+      scene.add(ambient);
+
+      const keyLight = new THREE.DirectionalLight(0xfff4d6, 1.55);
+      keyLight.position.set(3.2, 4.0, 5.2);
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xf2b538, 0.9);
+      fillLight.position.set(-4.0, -2.5, 3.0);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight(0xffffff, 0.95);
+      rimLight.position.set(0, 3.0, -4.5);
+      scene.add(rimLight);
+
+      // Procedural 1p face bump + color + roughness textures
+      function createCoinFaceTextures() {
+        const res = 512;
+
+        // Bump map (embossed outer ring + raised "1p")
+        const bCanvas = document.createElement('canvas');
+        bCanvas.width = res;
+        bCanvas.height = res;
+        const bctx = bCanvas.getContext('2d');
+
+        // Recessed inner background
+        bctx.fillStyle = '#606060';
+        bctx.fillRect(0, 0, res, res);
+
+        // Subtle radial brushed lines
+        bctx.save();
+        bctx.translate(res / 2, res / 2);
+        for (let i = 0; i < 180; i++) {
+          const angle = (i / 180) * Math.PI * 2;
+          bctx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)';
+          bctx.lineWidth = 2;
+          bctx.beginPath();
+          bctx.moveTo(0, 0);
+          bctx.lineTo(Math.cos(angle) * 230, Math.sin(angle) * 230);
+          bctx.stroke();
+        }
+        bctx.restore();
+
+        // Raised outer bevel ring
+        bctx.strokeStyle = '#EFEFEF';
+        bctx.lineWidth = 34;
+        bctx.beginPath();
+        bctx.arc(res / 2, res / 2, 232, 0, Math.PI * 2);
+        bctx.stroke();
+
+        // Fine inner groove ring
+        bctx.strokeStyle = '#3B3B3B';
+        bctx.lineWidth = 10;
+        bctx.beginPath();
+        bctx.arc(res / 2, res / 2, 206, 0, Math.PI * 2);
+        bctx.stroke();
+
+        // Raised inner rim highlight
+        bctx.strokeStyle = '#DCDCDC';
+        bctx.lineWidth = 6;
+        bctx.beginPath();
+        bctx.arc(res / 2, res / 2, 198, 0, Math.PI * 2);
+        bctx.stroke();
+
+        // Embossed "1p" typography (high contrast, deep extrusion look)
+        bctx.fillStyle = '#FFFFFF';
+        bctx.font = '900 245px "PolySans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif';
+        bctx.textAlign = 'center';
+        bctx.textBaseline = 'middle';
+        bctx.shadowColor = 'rgba(0,0,0,0.85)';
+        bctx.shadowBlur = 4;
+        bctx.shadowOffsetX = 0;
+        bctx.shadowOffsetY = 8;
+        bctx.fillText('1p', res / 2, res / 2 + 12);
+
+        // Color albedo map (rich warm gold with dark engraved depth)
+        const cCanvas = document.createElement('canvas');
+        cCanvas.width = res;
+        cCanvas.height = res;
+        const cctx = cCanvas.getContext('2d');
+
+        const cg = cctx.createRadialGradient(res * 0.36, res * 0.32, 24, res / 2, res / 2, res * 0.52);
+        cg.addColorStop(0.0, '#F5C445');
+        cg.addColorStop(0.5, '#DC991A');
+        cg.addColorStop(0.84, '#B8760A');
+        cg.addColorStop(1.0, '#8C5404');
+        cctx.fillStyle = cg;
+        cctx.fillRect(0, 0, res, res);
+
+        // Crisp dark inner groove ring
+        cctx.strokeStyle = 'rgba(90, 50, 0, 0.72)';
+        cctx.lineWidth = 12;
+        cctx.beginPath();
+        cctx.arc(res / 2, res / 2, 206, 0, Math.PI * 2);
+        cctx.stroke();
+
+        // High-contrast embossed "1p" with deep bronze shadow
+        cctx.fillStyle = '#9E5E05';
+        cctx.font = '900 245px "PolySans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif';
+        cctx.textAlign = 'center';
+        cctx.textBaseline = 'middle';
+        cctx.fillText('1p', res / 2, res / 2 + 20);
+
+        cctx.fillStyle = '#FFE999';
+        cctx.shadowColor = 'rgba(95, 52, 0, 0.75)';
+        cctx.shadowBlur = 3;
+        cctx.shadowOffsetX = 0;
+        cctx.shadowOffsetY = 5;
+        cctx.fillText('1p', res / 2, res / 2 + 12);
+
+        const bumpMap = new THREE.CanvasTexture(bCanvas);
+        bumpMap.anisotropy = 4;
+
+        const map = new THREE.CanvasTexture(cCanvas);
+        map.colorSpace = THREE.SRGBColorSpace;
+        map.anisotropy = 4;
+
+        return { map, bumpMap };
+      }
+
+      const { map: faceMap, bumpMap: faceBump } = createCoinFaceTextures();
+
+      // Build physical beveled coin geometry via LatheGeometry
+      const coinGroup = new THREE.Group();
+      scene.add(coinGroup);
+
+      const profile = [
+        new THREE.Vector2(0.0, -0.14),
+        new THREE.Vector2(0.78, -0.14),
+        new THREE.Vector2(0.84, -0.185),
+        new THREE.Vector2(0.95, -0.185),
+        new THREE.Vector2(1.01, -0.13),
+        new THREE.Vector2(1.02, 0.0),
+        new THREE.Vector2(1.01, 0.13),
+        new THREE.Vector2(0.95, 0.185),
+        new THREE.Vector2(0.84, 0.185),
+        new THREE.Vector2(0.78, 0.14),
+        new THREE.Vector2(0.0, 0.14)
+      ];
+
+      const rimGeo = new THREE.LatheGeometry(profile, 64);
+      rimGeo.rotateX(Math.PI / 2);
+
+      const goldRimMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf4c03d,
+        metalness: 0.9,
+        roughness: 0.22,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.18
+      });
+
+      const coinBody = new THREE.Mesh(rimGeo, goldRimMat);
+      coinGroup.add(coinBody);
+
+      // Front & back embossed face discs
+      const faceGeo = new THREE.CircleGeometry(0.96, 64);
+      const faceMat = new THREE.MeshPhysicalMaterial({
+        map: faceMap,
+        bumpMap: faceBump,
+        bumpScale: 0.12,
+        metalness: 0.72,
+        roughness: 0.32,
+        clearcoat: 0.15,
+        clearcoatRoughness: 0.28
+      });
+
+      const frontFace = new THREE.Mesh(faceGeo, faceMat);
+      frontFace.position.z = 0.148;
+      coinGroup.add(frontFace);
+
+      const backFace = new THREE.Mesh(faceGeo, faceMat);
+      backFace.position.z = -0.148;
+      backFace.rotation.y = Math.PI;
+      coinGroup.add(backFace);
+
+      // Initial pose
+      coinGroup.rotation.set(0.08, -0.16, 0.0);
+
+      // Render loop
+      function render() {
+        renderer.render(scene, camera);
+        requestAnimationFrame(render);
+      }
+      render();
+
+      // Synchronized GSAP animations: headline blur-to-sharp + 3D coin entrance & idle motion
+      if (window.gsap) {
+        const lines = document.querySelectorAll('#hero-headline .hl-line');
+
+        gsap.set(lines, { opacity: 0, filter: 'blur(10px)', y: 10 });
+        gsap.set(coinGroup.scale, { x: 0.55, y: 0.55, z: 0.55 });
+        gsap.set(coinGroup.rotation, { x: 0.22, y: -Math.PI * 1.45, z: -0.08 });
+        gsap.set(shadowEl, { opacity: 0, scaleX: 0.6 });
+
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+        tl.to(lines, {
+          opacity: 1,
+          filter: 'blur(0px)',
+          y: 0,
+          duration: 0.85,
+          stagger: 0.08
+        }, 0.05)
+        .to(coinGroup.scale, {
+          x: 1,
+          y: 1,
+          z: 1,
+          duration: 0.85,
+          ease: 'back.out(1.4)'
+        }, 0.12)
+        .to(coinGroup.rotation, {
+          x: 0.06,
+          y: -0.14,
+          z: 0.0,
+          duration: 1.05,
+          ease: 'power3.out'
+        }, 0.12)
+        .to(shadowEl, {
+          opacity: 1,
+          scaleX: 1,
+          duration: 0.8
+        }, 0.18);
+
+        // Continuous gentle floating motion
+        gsap.to(coinGroup.position, {
+          y: 0.09,
+          duration: 1.9,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: 1.0
+        });
+
+        // Continuous subtle shadow breathing synced with float
+        gsap.to(shadowEl, {
+          scaleX: 0.84,
+          opacity: 0.68,
+          duration: 1.9,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: 1.0
+        });
+
+        // Continuous subtle front-facing metallic tilt/rotation
+        gsap.to(coinGroup.rotation, {
+          y: 0.16,
+          x: -0.04,
+          duration: 2.8,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: 1.1
+        });
+
+        // Subtle GSAP animation for the Current Trip segmented green ring
+        const budgetRing = document.getElementById('budget-ring');
+        if (budgetRing) {
+          gsap.fromTo(
+            budgetRing,
+            { rotation: -24, scale: 0.9, opacity: 0 },
+            { rotation: 0, scale: 1, opacity: 1, duration: 0.7, ease: 'back.out(1.6)', delay: 0.35 }
+          );
+          gsap.to(budgetRing, {
+            rotation: 8,
+            duration: 3.2,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: 1.1
+          });
+        }
+
+        // Staggered GSAP reveal for Destination Passport cards
+        const passportCards = document.querySelectorAll('.passport-card');
+        if (passportCards.length) {
+          gsap.fromTo(
+            passportCards,
+            { opacity: 0, y: 20, scale: 0.94 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.65,
+              stagger: 0.08,
+              ease: 'power3.out',
+              delay: 0.42
+            }
+          );
+        }
+      }
+
+      // =========================================
+      // SCREEN 01 <-> SCREEN 02 NAVIGATION & ANIMATIONS
+      // =========================================
+      const homeScreen = document.getElementById('screen-home');
+      const detailScreen = document.getElementById('screen-detail');
+      const openBristolBtn = document.getElementById('open-bristol-btn');
+      const backToHomeBtn = document.getElementById('back-to-home-btn');
+      const segBar = document.getElementById('detail-segment-bar');
+      const phoneFrame = document.querySelector('.phone-frame');
+
+      // Build 34 vertical ticks (first 10 green spent = ~£26/£90)
+      const TOTAL_TICKS = 34;
+      const SPENT_TICKS = 10;
+      if (segBar) {
+        segBar.innerHTML = '';
+        for (let i = 0; i < TOTAL_TICKS; i++) {
+          const tick = document.createElement('span');
+          tick.className = 'seg-tick' + (i < SPENT_TICKS ? ' seg-tick--spent' : '');
+          segBar.appendChild(tick);
+        }
+      }
+
+      function animateDetailIn() {
+        if (!window.gsap) return;
+        const ticks = document.querySelectorAll('#detail-segment-bar .seg-tick');
+        const rows = document.querySelectorAll('#screen-detail .expense-row');
+        const book = document.getElementById('england-book');
+        const balNum = document.getElementById('detail-balance-num');
+
+        gsap.fromTo(
+          '#screen-detail .detail-header, #screen-detail .available-hero, #screen-detail .planner-card-wrap',
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power3.out' }
+        );
+
+        if (book) {
+          gsap.fromTo(
+            book,
+            { rotation: -16, scale: 0.88, opacity: 0 },
+            { rotation: -7, scale: 1, opacity: 1, duration: 0.65, ease: 'back.out(1.5)', delay: 0.08 }
+          );
+        }
+
+        if (balNum) {
+          const counter = { val: 0 };
+          gsap.to(counter, {
+            val: 64,
+            duration: 0.7,
+            ease: 'power2.out',
+            onUpdate: () => { balNum.textContent = Math.round(counter.val); }
+          });
+        }
+
+        if (ticks.length) {
+          gsap.fromTo(
+            ticks,
+            { scaleY: 0.2, opacity: 0 },
+            { scaleY: 1, opacity: 1, duration: 0.35, stagger: 0.015, ease: 'power2.out', delay: 0.14 }
+          );
+        }
+
+        if (rows.length) {
+          gsap.fromTo(
+            rows,
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.4, stagger: 0.06, ease: 'power2.out', delay: 0.28 }
+          );
+        }
+      }
+
+      if (openBristolBtn && homeScreen && detailScreen) {
+        openBristolBtn.addEventListener('click', () => {
+          homeScreen.classList.add('screen--hidden');
+          detailScreen.classList.remove('screen--hidden');
+          if (phoneFrame) phoneFrame.scrollTop = 0;
+          animateDetailIn();
+        });
+      }
+
+      if (backToHomeBtn && homeScreen && detailScreen) {
+        backToHomeBtn.addEventListener('click', () => {
+          detailScreen.classList.add('screen--hidden');
+          homeScreen.classList.remove('screen--hidden');
+          if (phoneFrame) phoneFrame.scrollTop = 0;
+          if (window.gsap) {
+            gsap.fromTo(
+              homeScreen,
+              { opacity: 0, y: 8 },
+              { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' }
+            );
+          }
+        });
+      }
+
+      // =========================================
+      // SCREEN 02 <-> SCREEN 03 (BUDGET PLANNER)
+      // =========================================
+      const plannerScreen = document.getElementById('screen-planner');
+      const openPlannerBtn = document.getElementById('open-planner-btn');
+      const backToDetailBtn = document.getElementById('back-to-detail-btn');
+      const daysGrid = document.getElementById('planner-days-grid');
+      const activePill = document.getElementById('active-day-pill');
+      const ticketBottom = document.getElementById('ticket-bottom-content');
+
+      const plannerDays = [
+        { dow: 'TUE', num: '9',  title: 'Tuesday, June 9',    badge: 'DAY 1 OF 7', big: '£0',  sub: 'Completed', rightTop: '£90 spent', rightSub: '£90 daily budget', status: 'past' },
+        { dow: 'WED', num: '10', title: 'Wednesday, June 10', badge: 'DAY 2 OF 7', big: '£0',  sub: 'Completed', rightTop: '£90 spent', rightSub: '£90 daily budget', status: 'past' },
+        { dow: 'THU', num: '11', title: 'Thursday, June 11',  badge: 'DAY 3 OF 7', big: '£0',  sub: 'Completed', rightTop: '£90 spent', rightSub: '£90 daily budget', status: 'past' },
+        { dow: 'FRI', num: '12', title: 'Today, June 12',     badge: 'DAY 4 OF 7', big: '£64', sub: 'Available', rightTop: '£26 spent', rightSub: '£90 daily budget', status: 'today' },
+        { dow: 'SAT', num: '13', title: 'Saturday, June 13',  badge: 'DAY 5 OF 7', big: '£90', sub: 'Planned',   rightTop: 'Tomorrow',  rightSub: '£90 daily budget', status: 'future' },
+        { dow: 'SUN', num: '14', title: 'Sunday, June 14',    badge: 'DAY 6 OF 7', big: '£90', sub: 'Planned',   rightTop: 'In 2 days', rightSub: '£90 daily budget', status: 'future' },
+        { dow: 'MON', num: '15', title: 'Monday, June 15',    badge: 'DAY 7 OF 7', big: '£90', sub: 'Planned',   rightTop: 'Last day',  rightSub: '£90 daily budget', status: 'future' }
+      ];
+
+      let currentDayIndex = 3; // Default: FRI 12
+      let isAnimatingDay = false;
+
+      function updateTicketText(d) {
+        document.getElementById('ticket-date-title').textContent = d.title;
+        document.getElementById('ticket-day-badge').textContent = d.badge;
+        document.getElementById('ticket-big-amount').textContent = d.big;
+        document.getElementById('ticket-sub-label').textContent = d.sub;
+        document.getElementById('ticket-spent-val').textContent = d.rightTop;
+        document.getElementById('ticket-daily-budget').textContent = d.rightSub;
+      }
+
+      function spawnFlyingPaper(fromRect, toRect, label, reverse = false, onMid = null, onDone = null) {
+        const paper = document.createElement('div');
+        paper.className = 'flying-paper';
+        paper.textContent = label;
+        document.body.appendChild(paper);
+
+        const startRect = reverse ? toRect : fromRect;
+        const endRect = reverse ? fromRect : toRect;
+
+        // Lock fixed layout geometry ONCE (zero reflow during animation!)
+        const baseW = endRect.width;
+        const baseH = endRect.height;
+        const dx = startRect.left - endRect.left;
+        const dy = startRect.top - endRect.top;
+        const sx = startRect.width / baseW;
+        const sy = startRect.height / baseH;
+
+        gsap.set(paper, {
+          left: endRect.left,
+          top: endRect.top,
+          width: baseW,
+          height: baseH,
+          transformOrigin: '0% 0%',
+          x: dx,
+          y: dy,
+          scaleX: sx,
+          scaleY: sy,
+          rotationZ: reverse ? 0 : -4,
+          skewX: reverse ? 0 : -5,
+          opacity: 1,
+          force3D: true,
+          '--curl-opacity': reverse ? 0 : 1
+        });
+
+        const midX = dx * 0.42 - 10;
+        const midY = dy * 0.42;
+        const midSX = sx + (1 - sx) * 0.52;
+        const midSY = sy + (1 - sy) * 0.52;
+
+        const tl = gsap.timeline({
+          onComplete: () => {
+            paper.remove();
+          }
+        });
+
+        // Crisp, feather-light GPU flight (~0.54s total)
+        tl.to(paper, {
+          x: midX,
+          y: midY,
+          scaleX: midSX,
+          scaleY: midSY,
+          rotationZ: reverse ? 3 : -5,
+          skewX: reverse ? 5 : -7,
+          '--curl-opacity': 1,
+          duration: 0.24,
+          ease: 'sine.inOut',
+          force3D: true,
+          onComplete: () => { if (onMid) onMid(); }
+        }).to(paper, {
+          x: 0,
+          y: 0,
+          scaleX: 1,
+          scaleY: 1,
+          rotationZ: 0,
+          skewX: 0,
+          '--curl-opacity': 0,
+          duration: 0.30,
+          ease: 'power3.out',
+          force3D: true,
+          onComplete: () => { if (onDone) onDone(); }
+        }).to(paper, {
+          opacity: 0,
+          duration: 0.16,
+          ease: 'power2.out'
+        });
+      }
+
+      function selectPlannerDay(idx, animate = true) {
+        if (animate && (idx === currentDayIndex || isAnimatingDay)) return;
+        const prevIdx = currentDayIndex;
+        currentDayIndex = idx;
+
+        const buttons = document.querySelectorAll('#planner-days-grid .day-btn');
+        buttons.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+
+        const d = plannerDays[idx];
+        const targetX = idx * 100;
+
+        if (!window.gsap || !animate) {
+          if (activePill) gsap.set(activePill, { xPercent: targetX });
+          updateTicketText(d);
+          if (ticketBottom) gsap.set(ticketBottom, { scaleY: 1, opacity: 1 });
+          [4, 5, 6].forEach((dayIdx) => {
+            const sheet = document.getElementById(`cal-sheet-${dayIdx}`);
+            if (sheet) gsap.set(sheet, { rotationX: idx === dayIdx ? -95 : 0, opacity: idx === dayIdx ? 0 : 1 });
+          });
+          return;
+        }
+
+        isAnimatingDay = true;
+
+        // 1. Slide dark charcoal pill crisply
+        gsap.to(activePill, { xPercent: targetX, duration: 0.42, ease: 'power3.inOut' });
+
+        // 2. Cleanly hide lower ticket panel so the open #F4F4F4 gap appears
+        gsap.to(ticketBottom, {
+          opacity: 0,
+          scaleY: 0.94,
+          y: -4,
+          duration: 0.18,
+          ease: 'power2.inOut'
+        });
+
+        const isNewFuture = idx >= 4;
+        const isPrevFuture = prevIdx >= 4;
+
+        // Restore previous calendar sheet if leaving a future day
+        if (isPrevFuture && prevIdx !== idx) {
+          const prevSheet = document.getElementById(`cal-sheet-${prevIdx}`);
+          const ticketRect = ticketBottom.getBoundingClientRect();
+          if (prevSheet) {
+            const prevRect = prevSheet.parentElement.getBoundingClientRect();
+            const targetCalRect = {
+              left: prevRect.left,
+              top: prevRect.top + 36,
+              width: prevRect.width,
+              height: prevRect.height - 36
+            };
+            if (!isNewFuture) {
+              spawnFlyingPaper(
+                targetCalRect,
+                ticketRect,
+                '£90',
+                true,
+                () => {
+                  gsap.to(prevSheet, { rotationX: 0, opacity: 1, duration: 0.22, ease: 'back.out(1.3)' });
+                },
+                () => {
+                  updateTicketText(d);
+                  gsap.fromTo(
+                    ticketBottom,
+                    { scaleY: 0, opacity: 0 },
+                    { scaleY: 1, opacity: 1, duration: 0.34, ease: 'power3.out', onComplete: () => { isAnimatingDay = false; } }
+                  );
+                }
+              );
+              return;
+            } else {
+              gsap.to(prevSheet, { rotationX: 0, opacity: 1, duration: 0.36, ease: 'back.out(1.3)' });
+            }
+          }
+        }
+
+        // Peel flying paper upward from the selected Coming Up calendar card
+        if (isNewFuture) {
+          const targetSheet = document.getElementById(`cal-sheet-${idx}`);
+          const ticketRect = ticketBottom.getBoundingClientRect();
+          if (targetSheet) {
+            const cardRect = targetSheet.parentElement.getBoundingClientRect();
+            const calSheetRect = {
+              left: cardRect.left,
+              top: cardRect.top + 36,
+              width: cardRect.width,
+              height: cardRect.height - 36
+            };
+            // Reveal green dashed checkmark under the card
+            gsap.to(targetSheet, { rotationX: -85, opacity: 0, duration: 0.18, ease: 'power2.in' });
+
+            spawnFlyingPaper(
+              calSheetRect,
+              ticketRect,
+              d.big,
+              false,
+              () => { updateTicketText(d); },
+              () => {
+                // Pure opacity cross-fade (zero blur filter = zero GPU repaint lag!)
+                const secondaryLabels = ticketBottom.querySelectorAll('.ticket-date-title, .ticket-day-badge, .ticket-sub-label, .ticket-spent-val');
+                gsap.set(ticketBottom, { scaleY: 1, y: 0, rotationZ: 0 });
+                gsap.set(secondaryLabels, { opacity: 0 });
+                gsap.to(ticketBottom, { opacity: 1, duration: 0.16, ease: 'power2.out' });
+                gsap.to(secondaryLabels, {
+                  opacity: 1,
+                  duration: 0.36,
+                  stagger: 0.03,
+                  ease: 'power2.out',
+                  onComplete: () => { isAnimatingDay = false; }
+                });
+              }
+            );
+            return;
+          }
+        }
+
+        // Past/today day transition
+        gsap.delayedCall(0.22, () => {
+          updateTicketText(d);
+          gsap.fromTo(
+            ticketBottom,
+            { scaleY: 0, opacity: 0 },
+            { scaleY: 1, opacity: 1, duration: 0.34, ease: 'power3.out', onComplete: () => { isAnimatingDay = false; } }
+          );
+        });
+      }
+
+      if (daysGrid) {
+        plannerDays.forEach((d, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'day-btn' + (i === currentDayIndex ? ' is-active' : '');
+          btn.setAttribute('aria-label', d.title);
+          const indicatorHTML =
+            d.status === 'past'
+              ? '<svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#A0A0A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+              : d.status === 'today'
+              ? '<span class="day-dot-active"></span>'
+              : '<span class="day-dot-muted"></span>';
+          btn.innerHTML = `<span class="day-dow">${d.dow}</span><span class="day-num">${d.num}</span><span class="day-indicator">${indicatorHTML}</span>`;
+          btn.addEventListener('click', () => selectPlannerDay(i, true));
+          daysGrid.appendChild(btn);
+        });
+        selectPlannerDay(currentDayIndex, false);
+      }
+
+      // Clicking a Coming Up mini calendar card selects that day & triggers peel
+      document.querySelectorAll('.mini-cal-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-day-index'));
+          if (!Number.isNaN(idx)) selectPlannerDay(idx, true);
+        });
+      });
+
+      if (openPlannerBtn && detailScreen && plannerScreen) {
+        openPlannerBtn.addEventListener('click', () => {
+          detailScreen.classList.add('screen--hidden');
+          plannerScreen.classList.remove('screen--hidden');
+          if (phoneFrame) phoneFrame.scrollTop = 0;
+          selectPlannerDay(3, false);
+          if (window.gsap) {
+            gsap.fromTo(
+              '#screen-planner .detail-header, #screen-planner .planner-summary, #screen-planner .ticket-wrap, #screen-planner .coming-up-section, #screen-planner .planner-cta-wrap',
+              { opacity: 0, y: 14 },
+              { opacity: 1, y: 0, duration: 0.48, stagger: 0.06, ease: 'power3.out' }
+            );
+          }
+        });
+      }
+
+      if (backToDetailBtn && detailScreen && plannerScreen) {
+        backToDetailBtn.addEventListener('click', () => {
+          plannerScreen.classList.add('screen--hidden');
+          detailScreen.classList.remove('screen--hidden');
+          if (phoneFrame) phoneFrame.scrollTop = 0;
+          if (window.gsap) {
+            gsap.fromTo(
+              detailScreen,
+              { opacity: 0, y: 8 },
+              { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' }
+            );
+          }
+        });
+      }
+
+      // =========================================
+      // SCREEN 03 <-> SCREEN 04 (ADD EXPENSE KEYPAD)
+      // =========================================
+      const addExpenseScreen = document.getElementById('screen-add-expense');
+      const openAddExpenseBtn = document.getElementById('open-add-expense-btn');
+      const backToPlannerBtn = document.getElementById('back-to-planner-btn');
+      const amountDisplay = document.getElementById('amount-display');
+      const leftTodayVal = document.getElementById('left-today-val');
+      const catBtn = document.getElementById('category-pill-btn');
+
+      const categories = [
+        { emoji: '🍕', label: 'Foods & Drinks' },
+        { emoji: '🚕', label: 'Transport' },
+        { emoji: '🛍️', label: 'Shopping' },
+        { emoji: '💊', label: 'Healthcare' }
+      ];
+      let catIdx = 0;
+      let typedAmount = '';
+      const DAILY_AVAILABLE = 64;
+
+      let prevLeftToday = DAILY_AVAILABLE;
+
+      function animateOdometer(newText, direction, isNegative) {
+        if (!leftTodayVal) return;
+        const targetColor = isNegative ? '#DC5B4E' : '#1D1D1F';
+
+        if (!window.gsap) {
+          leftTodayVal.textContent = newText;
+          leftTodayVal.style.color = targetColor;
+          return;
+        }
+
+        gsap.to(leftTodayVal, { color: targetColor, duration: 0.22, ease: 'power2.out' });
+
+        // Remove any previous exiting nodes so rapid typing never flickers or piles up
+        const existing = leftTodayVal.querySelector('.odo-slot');
+        const currentText = existing ? existing.textContent : leftTodayVal.textContent;
+        if (currentText === newText) return;
+
+        gsap.killTweensOf(leftTodayVal.children);
+
+        const enterFromY = direction === 'down' ? 18 : -18;
+        const exitToY = direction === 'down' ? -18 : 18;
+
+        leftTodayVal.innerHTML = '';
+
+        const oldEl = document.createElement('span');
+        oldEl.className = 'odo-slot';
+        oldEl.textContent = currentText;
+        oldEl.style.position = 'absolute';
+        oldEl.style.right = '0';
+        leftTodayVal.appendChild(oldEl);
+
+        const newEl = document.createElement('span');
+        newEl.className = 'odo-slot';
+        newEl.textContent = newText;
+        leftTodayVal.appendChild(newEl);
+
+        gsap.to(oldEl, {
+          y: exitToY,
+          opacity: 0,
+          duration: 0.22,
+          ease: 'power2.inOut',
+          onComplete: () => oldEl.remove()
+        });
+
+        gsap.fromTo(
+          newEl,
+          { y: enterFromY, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.26, ease: 'power3.out' }
+        );
+      }
+
+      function renderExpenseAmount() {
+        if (!amountDisplay || !leftTodayVal) return;
+        if (!typedAmount) {
+          amountDisplay.innerHTML = '<span class="amount-placeholder">GBP</span>';
+          animateOdometer('-', 'up', false);
+          prevLeftToday = DAILY_AVAILABLE;
+          return;
+        }
+        amountDisplay.innerHTML = `<span class="amount-currency">£</span><span class="amount-digits">${typedAmount}</span>`;
+        const num = parseFloat(typedAmount) || 0;
+        const rem = DAILY_AVAILABLE - num;
+        const formatted = Number.isInteger(rem) ? rem : rem.toFixed(2);
+        const text = rem >= 0 ? `£${formatted}` : `-£${Math.abs(formatted)}`;
+        const direction = rem < prevLeftToday ? 'down' : 'up';
+        prevLeftToday = rem;
+
+        animateOdometer(text, direction, rem < 0);
+
+        if (window.gsap) {
+          gsap.fromTo(amountDisplay, { scale: 0.96, y: 2 }, { scale: 1, y: 0, duration: 0.16, ease: 'power2.out' });
+        }
+      }
+
+      document.querySelectorAll('#expense-keypad .key-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-key');
+          if (key === 'back') {
+            typedAmount = typedAmount.slice(0, -1);
+          } else if (key === '.') {
+            if (!typedAmount.includes('.') && typedAmount.length < 5) {
+              typedAmount = typedAmount ? typedAmount + '.' : '0.';
+            }
+          } else {
+            if (typedAmount.length < 5) {
+              typedAmount = typedAmount === '0' ? key : typedAmount + key;
+            }
+          }
+          renderExpenseAmount();
+        });
+      });
+
+      if (catBtn) {
+        catBtn.addEventListener('click', () => {
+          catIdx = (catIdx + 1) % categories.length;
+          document.getElementById('cat-emoji').textContent = categories[catIdx].emoji;
+          document.getElementById('cat-label').textContent = categories[catIdx].label;
+          if (window.gsap) {
+            gsap.fromTo(catBtn, { scale: 0.94 }, { scale: 1, duration: 0.2, ease: 'back.out(2)' });
+          }
+        });
+      }
+
+      if (openAddExpenseBtn && plannerScreen && addExpenseScreen) {
+        openAddExpenseBtn.addEventListener('click', () => {
+          plannerScreen.classList.add('screen--hidden');
+          addExpenseScreen.classList.remove('screen--hidden');
+          if (phoneFrame) phoneFrame.scrollTop = 0;
+          typedAmount = '';
+          renderExpenseAmount();
+          if (window.gsap) {
+            gsap.fromTo(
+              '#screen-add-expense .detail-header, #screen-add-expense .category-row, #screen-add-expense .amount-entry-row, #screen-add-expense .keypad-grid, #screen-add-expense .planner-cta-wrap',
+              { opacity: 0, y: 12 },
+              { opacity: 1, y: 0, duration: 0.42, stagger: 0.05, ease: 'power3.out' }
+            );
+          }
+        });
+      }
+
+      if (backToPlannerBtn && plannerScreen && addExpenseScreen) {
+        backToPlannerBtn.addEventListener('click', () => {
+          addExpenseScreen.classList.add('screen--hidden');
+          plannerScreen.classList.remove('screen--hidden');
+          if (phoneFrame) phoneFrame.scrollTop = 0;
+          if (window.gsap) {
+            gsap.fromTo(plannerScreen, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' });
+          }
+        });
+      }
+
+      // =========================================
+      // SCREEN 04 <-> SCREEN 05 (ADJUST BUDGETS + 3D COIN STACKS)
+      // =========================================
+      const adjustScreen = document.getElementById('screen-adjust');
+      const openAdjustBtn = document.getElementById('open-adjust-btn');
+      const backToExpenseBtn = document.getElementById('back-to-expense-btn');
+      const splitInput = document.getElementById('split-range-input');
+      const splitFill = document.getElementById('split-track-fill');
+      const splitThumb = document.getElementById('split-thumb-coin');
+      const adjustHeadline = document.getElementById('adjust-headline');
+      const splitRuler = document.getElementById('split-ruler');
+
+      if (splitRuler) {
+        for (let i = 0; i <= 24; i++) {
+          const tick = document.createElement('span');
+          tick.className = 'ruler-tick' + (i % 6 === 0 ? ' ruler-tick--tall' : '');
+          splitRuler.appendChild(tick);
+        }
+      }
+
+      let coinStacksInitialized = false;
+      const stackMeshes = [[], [], [], []];
+      const MAX_COINS = 16;
+      const COIN_H = 0.145;
+      const COIN_R = 0.62;
+
+      let lastShareStep = 0;
+
+      function initCoinStacks3D() {
+        if (coinStacksInitialized) return;
+        coinStacksInitialized = true;
+        const stage = document.getElementById('coin-stacks-stage');
+        if (!stage) return;
+
+        const w = stage.clientWidth || 390;
+        const h = stage.clientHeight || 224;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.24;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        stage.insertBefore(renderer.domElement, stage.firstChild);
+
+        const scene = new THREE.Scene();
+        // True OrthographicCamera: zero perspective distortion, identical coin widths across all 4 stacks
+        const aspect = w / h;
+        const frustumH = 4.1;
+        const camera = new THREE.OrthographicCamera(
+          (-frustumH * aspect) / 2,
+          (frustumH * aspect) / 2,
+          frustumH / 2,
+          -frustumH / 2,
+          0.1,
+          50
+        );
+        camera.position.set(0, 3.6, 10.5);
+        camera.lookAt(0, 0.85, 0);
+
+        // Bright studio environment map for rich gold & silver reflections
+        const envC = document.createElement('canvas');
+        envC.width = 256; envC.height = 128;
+        const ec = envC.getContext('2d');
+        const eg = ec.createLinearGradient(0, 0, 0, 128);
+        eg.addColorStop(0.0, '#FFFFFF');
+        eg.addColorStop(0.45, '#E9EBF0');
+        eg.addColorStop(0.75, '#B8BCC6');
+        eg.addColorStop(1.0, '#7D828E');
+        ec.fillStyle = eg;
+        ec.fillRect(0, 0, 256, 128);
+        ec.fillStyle = '#FFFFFF';
+        ec.fillRect(18, 10, 96, 36);
+        ec.fillRect(150, 14, 84, 30);
+        const envT = new THREE.CanvasTexture(envC);
+        envT.mapping = THREE.EquirectangularReflectionMapping;
+        envT.colorSpace = THREE.SRGBColorSpace;
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromEquirectangular(envT).texture;
+        envT.dispose(); pmrem.dispose();
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+        const key = new THREE.DirectionalLight(0xfff9ea, 1.55);
+        key.position.set(3.5, 8, 6);
+        scene.add(key);
+        const fill = new THREE.DirectionalLight(0xf0f4ff, 0.95);
+        fill.position.set(-5, 4, 5);
+        scene.add(fill);
+        const rim = new THREE.DirectionalLight(0xffffff, 1.0);
+        rim.position.set(0, 5, -5);
+        scene.add(rim);
+
+        // Ridged milled edge texture
+        function makeRidgedEdge(isGold) {
+          const c = document.createElement('canvas');
+          c.width = 256; c.height = 32;
+          const ctx = c.getContext('2d');
+          for (let x = 0; x < 256; x++) {
+            const ridge = Math.sin((x / 256) * Math.PI * 72) * 0.5 + 0.5;
+            if (isGold) {
+              ctx.fillStyle = `rgb(${Math.round(178 + ridge * 68)},${Math.round(122 + ridge * 64)},${Math.round(14 + ridge * 36)})`;
+            } else {
+              const v = Math.round(148 + ridge * 92);
+              ctx.fillStyle = `rgb(${v},${v + 2},${v + 5})`;
+            }
+            ctx.fillRect(x, 0, 1, 32);
+          }
+          const tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.wrapS = THREE.RepeatWrapping;
+          return tex;
+        }
+
+        // Embossed £ top face texture
+        function makePoundCap(isGold) {
+          const c = document.createElement('canvas');
+          c.width = 256; c.height = 256;
+          const ctx = c.getContext('2d');
+          const g = ctx.createRadialGradient(96, 86, 16, 128, 128, 128);
+          if (isGold) {
+            g.addColorStop(0, '#FFF0A0');
+            g.addColorStop(0.55, '#F2BE3A');
+            g.addColorStop(1, '#C4860E');
+          } else {
+            g.addColorStop(0, '#FFFFFF');
+            g.addColorStop(0.6, '#DFE2E9');
+            g.addColorStop(1, '#B4B9C5');
+          }
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 256, 256);
+          ctx.strokeStyle = isGold ? '#B87B0A' : '#A6ABB8';
+          ctx.lineWidth = 14;
+          ctx.beginPath();
+          ctx.arc(128, 128, 108, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = isGold ? '#9E6204' : '#7E8494';
+          ctx.font = '800 118px "PolySans", "Inter", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('£', 128, 134);
+          const tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          return tex;
+        }
+
+        const goldSideMat = new THREE.MeshStandardMaterial({ map: makeRidgedEdge(true), metalness: 0.72, roughness: 0.28 });
+        const goldCapMat = new THREE.MeshStandardMaterial({ map: makePoundCap(true), metalness: 0.58, roughness: 0.30 });
+        const silverSideMat = new THREE.MeshStandardMaterial({ map: makeRidgedEdge(false), metalness: 0.65, roughness: 0.26 });
+        const silverCapMat = new THREE.MeshStandardMaterial({ map: makePoundCap(false), metalness: 0.45, roughness: 0.30 });
+
+        // Exact sand3d proportions scaled to COIN_R:
+        // OUTER_RADIUS=50, RIM_RADIUS=46, PLATE_THICKNESS=8, RECESS_DEPTH=2, OUTER_FILLET=2
+        const s = COIN_R / 50.0;
+        const halfT = (8.0 * s) / 2;       // 4.0 * s
+        const recY = halfT - 2.0 * s;      // 2.0 * s (recessed inner face)
+        const rimR = 46.0 * s;
+        const outerR = 50.0 * s;
+        const coinProfile = [
+          new THREE.Vector2(0.0, -recY),
+          new THREE.Vector2(rimR, -recY),
+          new THREE.Vector2(rimR, -halfT),
+          new THREE.Vector2(outerR - 2.0 * s, -halfT),
+          new THREE.Vector2(outerR, -halfT + 2.0 * s),
+          new THREE.Vector2(outerR, halfT - 2.0 * s),
+          new THREE.Vector2(outerR - 2.0 * s, halfT),
+          new THREE.Vector2(rimR, halfT),
+          new THREE.Vector2(rimR, recY),
+          new THREE.Vector2(0.0, recY)
+        ];
+        const coinGeo = new THREE.LatheGeometry(coinProfile, 56);
+        const capGeo = new THREE.CircleGeometry(rimR * 0.99, 48);
+        capGeo.rotateX(-Math.PI / 2);
+
+        const shadowGeo = new THREE.CircleGeometry(COIN_R * 1.18, 36);
+        shadowGeo.rotateX(-Math.PI / 2);
+        const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.10 });
+
+        // Load user's exact GLB models: gold-pound-8-coin.glb & silver-pound-8-coin.glb
+        const loader = new GLTFLoader();
+        let goldProto = null;
+        let silverProto = null;
+
+        function normalizeCoinModel(gltfScene) {
+          const wrapper = new THREE.Group();
+          const model = gltfScene.clone(true);
+          const box = new THREE.Box3().setFromObject(model);
+          const size = new THREE.Vector3();
+          const center = new THREE.Vector3();
+          box.getSize(size);
+          box.getCenter(center);
+
+          // Center model at origin
+          model.position.sub(center);
+
+          // Orient flat face horizontally (if thickest axis is Z instead of Y)
+          if (size.z < size.y && size.z < size.x) {
+            model.rotation.x = Math.PI / 2;
+          }
+
+          // Re-measure diameter and scale uniformly to COIN_R * 2
+          const diam = Math.max(size.x, size.y, size.z) || 1;
+          const uniformScale = (COIN_R * 2) / diam;
+          model.scale.multiplyScalar(uniformScale);
+
+          wrapper.add(model);
+          return wrapper;
+        }
+
+        const colXs = [-2.35, -0.78, 0.78, 2.35];
+
+        function populateGLBStacks() {
+          if (!goldProto || !silverProto) return;
+
+          // Clear any existing stack meshes
+          stackMeshes.forEach((arr) => {
+            arr.forEach((m) => scene.remove(m));
+            arr.length = 0;
+          });
+
+          // Measure real normalized coin thickness for tight natural stacking
+          const sampleBox = new THREE.Box3().setFromObject(goldProto);
+          const sampleSize = new THREE.Vector3();
+          sampleBox.getSize(sampleSize);
+          const stepH = Math.max(0.08, Math.min(sampleSize.y * 0.92, 0.165));
+
+        // Soft feathered radial contact shadow texture (no hard disc edge!)
+        const shCanvas = document.createElement('canvas');
+        shCanvas.width = 128; shCanvas.height = 128;
+        const shCtx = shCanvas.getContext('2d');
+        const shGrad = shCtx.createRadialGradient(64, 64, 10, 64, 64, 62);
+        shGrad.addColorStop(0.0, 'rgba(0,0,0,0.16)');
+        shGrad.addColorStop(0.55, 'rgba(0,0,0,0.06)');
+        shGrad.addColorStop(1.0, 'rgba(0,0,0,0.0)');
+        shCtx.fillStyle = shGrad;
+        shCtx.fillRect(0, 0, 128, 128);
+        const softShadowTex = new THREE.CanvasTexture(shCanvas);
+        const softShadowMat = new THREE.MeshBasicMaterial({ map: softShadowTex, transparent: true, depthWrite: false });
+        const softShadowGeo = new THREE.PlaneGeometry(COIN_R * 2.5, COIN_R * 2.5);
+        softShadowGeo.rotateX(-Math.PI / 2);
+
+          colXs.forEach((x, sIdx) => {
+            const isGold = sIdx === 0;
+            const proto = isGold ? goldProto : silverProto;
+
+            const sh = new THREE.Mesh(softShadowGeo, softShadowMat);
+            sh.position.set(x, -0.02, 0);
+            scene.add(sh);
+
+            for (let i = 0; i < MAX_COINS; i++) {
+              const coin = proto.clone(true);
+              const jx = Math.sin(i * 2.7 + sIdx * 1.9) * 0.022;
+              const jz = Math.cos(i * 3.1 + sIdx * 1.3) * 0.018;
+              coin.position.set(x + jx, i * stepH + stepH * 0.5, jz);
+              coin.rotation.y = Math.sin(i * 1.7 + sIdx) * 0.18;
+              scene.add(coin);
+              stackMeshes[sIdx].push(coin);
+            }
+          });
+
+          updateCoinSplit(Number(splitInput ? splitInput.value : 0), false);
+        }
+
+        function spawnFlyingCoin3D(fromIdx, toIdx, isToGold) {
+          if (!goldProto || !silverProto) return;
+          // Start as silver when leaving future stacks, morph to gold mid-flight before landing on TODAY!
+          const startProto = isToGold ? silverProto : goldProto;
+          const endProto = isToGold ? goldProto : silverProto;
+          const startCoin = startProto.clone(true);
+          const endCoin = endProto.clone(true);
+
+          const startX = colXs[fromIdx];
+          const endX = colXs[toIdx];
+          const midX = (startX + endX) / 2;
+
+          startCoin.position.set(startX, isToGold ? 1.65 : 1.05, 0);
+          endCoin.position.set(midX, 2.55, 0);
+          endCoin.visible = false;
+          scene.add(startCoin);
+          scene.add(endCoin);
+
+          if (window.gsap) {
+            gsap.timeline({
+              onComplete: () => {
+                scene.remove(startCoin);
+                scene.remove(endCoin);
+              }
+            })
+              .to(startCoin.position, {
+                x: midX,
+                y: 2.55,
+                z: 0,
+                duration: 0.25,
+                ease: 'power2.out',
+                onComplete: () => {
+                  // Morph cleanly high above the stacks at peak of arc (zero scale change!)
+                  startCoin.visible = false;
+                  endCoin.visible = true;
+                  endCoin.rotation.copy(startCoin.rotation);
+                }
+              })
+              .to(endCoin.position, {
+                x: endX,
+                y: isToGold ? 1.15 : 1.62,
+                z: 0,
+                duration: 0.27,
+                ease: 'power2.in'
+              });
+
+            // Subtle natural tilt (never flips flat toward the camera!)
+            gsap.to([startCoin.rotation, endCoin.rotation], {
+              x: 0.14,
+              z: isToGold ? -0.18 : 0.18,
+              duration: 0.5,
+              ease: 'power2.inOut'
+            });
+          } else {
+            scene.remove(startCoin);
+            scene.remove(endCoin);
+          }
+        }
+
+        window.__spawnTransferCoins = (delta) => {
+          const toGold = delta > 0;
+          [1, 2, 3].forEach((sIdx, k) => {
+            setTimeout(() => {
+              if (toGold) spawnFlyingCoin3D(sIdx, 0, true);
+              else spawnFlyingCoin3D(0, sIdx, false);
+            }, k * 45);
+          });
+        };
+
+        loader.load('./assets/gold-pound-8-coin.glb', (gltf) => {
+          goldProto = normalizeCoinModel(gltf.scene);
+          populateGLBStacks();
+        });
+        loader.load('./assets/silver-pound-8-coin.glb', (gltf) => {
+          silverProto = normalizeCoinModel(gltf.scene);
+          populateGLBStacks();
+        });
+
+        // Store camera & stage refs for exact 3D->2D projected label anchoring
+        window.__coinStageRef = { camera, stage, colXs, h };
+
+        function renderStacks() {
+          renderer.render(scene, camera);
+
+          // Dynamically anchor every amount label exactly 12px above the real projected top of its stack
+          const stageH = stage.clientHeight || h;
+          const proj = new THREE.Vector3();
+          for (let sIdx = 0; sIdx < 4; sIdx++) {
+            const amtEl = document.getElementById(`stack-amt-${sIdx}`);
+            const stack = stackMeshes[sIdx];
+            if (!amtEl || !stack || !stack.length) continue;
+
+            // Find highest visible coin in this stack
+            let topCoin = null;
+            for (let i = stack.length - 1; i >= 0; i--) {
+              if (stack[i].scale.y > 0.25) {
+                topCoin = stack[i];
+                break;
+              }
+            }
+            if (!topCoin) continue;
+
+            proj.set(colXs[sIdx], topCoin.position.y + 0.08, 0);
+            proj.project(camera);
+            const screenY = ((1 - proj.y) / 2) * stageH;
+            // Convert top-down screenY to bottom CSS offset inside .stack-amount-overlay (bottom: 18px)
+            const bottomPx = Math.max(0, stageH - 18 - screenY + 12);
+            amtEl.style.bottom = `${bottomPx.toFixed(1)}px`;
+          }
+
+          requestAnimationFrame(renderStacks);
+        }
+        renderStacks();
+
+        updateCoinSplit(0, false);
+      }
+
+      let revealAmountsTimer = null;
+
+      function updateCoinSplit(share, animate = true) {
+        const pct = (share / 12) * 100;
+        if (splitFill) splitFill.style.width = `${pct}%`;
+        if (splitThumb) splitThumb.style.left = `${pct}%`;
+
+        document.getElementById('lbl-today-only')?.classList.toggle('is-active', share === 0);
+        document.getElementById('lbl-shared')?.classList.toggle('is-active', share > 0 && share < 12);
+        document.getElementById('lbl-even-split')?.classList.toggle('is-active', share === 12);
+
+        if (adjustHeadline) {
+          if (share === 0) adjustHeadline.innerHTML = 'Pay £48<br />from today’s budget';
+          else if (share === 12) adjustHeadline.innerHTML = 'Split £48<br />evenly over 4 days';
+          else adjustHeadline.innerHTML = 'Share £48<br />across 4 days';
+        }
+
+        const todayAmt = 16 + share * 3;
+        const futureAmt = 90 - share;
+        const amts = [todayAmt, futureAmt, futureAmt, futureAmt];
+
+        const counts = [
+          Math.round(3 + (share / 12) * 6),
+          Math.round(15 - (share / 12) * 3),
+          Math.round(15 - (share / 12) * 3),
+          Math.round(15 - (share / 12) * 3)
+        ];
+
+        // Trigger physical 3D flying coin transfers & hide amounts until coins settle (safe on rapid drags!)
+        if (animate && window.__spawnTransferCoins && Math.abs(share - lastShareStep) >= 2) {
+          const allAmts = document.querySelectorAll('#screen-adjust .stack-amt');
+          if (window.gsap && allAmts.length) {
+            gsap.killTweensOf(allAmts);
+            gsap.to(allAmts, { opacity: 0, duration: 0.1, ease: 'power1.out' });
+          }
+          clearTimeout(revealAmountsTimer);
+          revealAmountsTimer = setTimeout(() => {
+            if (window.gsap && allAmts.length) {
+              gsap.to(allAmts, { opacity: 1, duration: 0.22, ease: 'power2.out' });
+            }
+          }, 580);
+          window.__spawnTransferCoins(share - lastShareStep);
+          lastShareStep = share;
+        } else if (!animate) {
+          lastShareStep = share;
+        }
+
+        counts.forEach((cnt, sIdx) => {
+          const amtEl = document.getElementById(`stack-amt-${sIdx}`);
+          if (amtEl) amtEl.textContent = `£${amts[sIdx]}`;
+
+          stackMeshes[sIdx].forEach((coin, i) => {
+            const visible = i < cnt;
+            const targetScale = visible ? 1 : 0.001;
+            const targetY = visible ? i * COIN_H + COIN_H * 0.4 : (i + 1.2) * COIN_H;
+            if (window.gsap && animate) {
+              gsap.to(coin.scale, { x: targetScale, y: targetScale, z: targetScale, duration: 0.28, ease: visible ? 'back.out(1.4)' : 'power2.in' });
+              gsap.to(coin.position, { y: targetY, duration: 0.3, ease: 'power3.out' });
+            } else {
+              coin.scale.set(targetScale, targetScale, targetScale);
+              coin.position.y = targetY;
+            }
+          });
+        });
+      }
+
+      if (splitInput) {
+        splitInput.addEventListener('input', () => {
+          updateCoinSplit(Number(splitInput.value), true);
+        });
+      }
+
+      if (openAdjustBtn && addExpenseScreen && adjustScreen) {
+        openAdjustBtn.addEventListener('click', () => {
+          addExpenseScreen.classList.add('screen--hidden');
+          adjustScreen.classList.remove('screen--hidden');
+          if (phoneFrame) phoneFrame.scrollTop = 0;
+          setTimeout(() => initCoinStacks3D(), 30);
+          if (window.gsap) {
+            gsap.fromTo(
+              '#screen-adjust .detail-header, #screen-adjust .adjust-headline-wrap, #screen-adjust .split-slider-wrap, #screen-adjust .adjust-summary-row, #screen-adjust .planner-cta-wrap',
+              { opacity: 0, y: 12 },
+              { opacity: 1, y: 0, duration: 0.42, stagger: 0.05, ease: 'power3.out' }
+            );
+            // Smooth staggered coin stack entrance
+            stackMeshes.forEach((stack, sIdx) => {
+              stack.forEach((coin, i) => {
+                if (coin.scale.y > 0.1) {
+                  gsap.fromTo(coin.position, { y: i * COIN_H + 0.5 }, { y: i * COIN_H + COIN_H * 0.4, duration: 0.42, delay: sIdx * 0.05 + i * 0.014, ease: 'power3.out' });
+                }
+              });
+            });
+          }
+        });
+      }
+
+      if (backToExpenseBtn && addExpenseScreen && adjustScreen) {
+        backToExpenseBtn.addEventListener('click', () => {
+          adjustScreen.classList.add('screen--hidden');
+          addExpenseScreen.classList.remove('screen--hidden');
+          if (phoneFrame) phoneFrame.scrollTop = 0;
+          if (window.gsap) {
+            gsap.fromTo(addExpenseScreen, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' });
+          }
+        });
+      }
+
+      // =========================================
+      // SCREEN 06: EXPENSE REVIEW & CONFIRMATION
+      // =========================================
+      const confirmScreen = document.getElementById('screen-confirm');
+      const saveFromKeypadBtn = document.getElementById('save-expense-btn');
+      const saveFromAdjustBtn = document.getElementById('adjust-save-btn');
+      const confirmPrimaryBtn = document.getElementById('confirm-primary-btn');
+      const confirmSecondaryBtn = document.getElementById('confirm-secondary-btn');
+
+      let confirmSaved = false;
+      let confirmReturnScreen = adjustScreen;
+      let activeShare = 12;
+
+      function openConfirmScreen(fromScreen) {
+        confirmReturnScreen = fromScreen;
+        confirmSaved = false;
+        activeShare = splitInput ? Number(splitInput.value) : 12;
+        if (fromScreen === addExpenseScreen && activeShare === 0) activeShare = 0;
+
+        const splitText =
+          activeShare === 0 ? 'Today only · Jun 12' :
+          activeShare === 12 ? 'Split evenly · Jun 12–15' :
+          `Shared · Jun 12–15`;
+
+        document.getElementById('confirm-title').textContent = '£48 · Food & Drinks';
+        document.getElementById('confirm-subtitle').textContent = splitText;
+        document.getElementById('confirm-balance-label').textContent = 'AVAILABLE NOW';
+        document.getElementById('confirm-balance-num').textContent = '64';
+        document.getElementById('confirm-trip-left').textContent = '£334 left on trip';
+        document.getElementById('confirm-primary-label').textContent = 'Save Expense';
+        document.getElementById('confirm-secondary-label').textContent = 'Cancel';
+        document.getElementById('confirm-redist-caption').textContent =
+          activeShare > 0 ? `Use £${activeShare} from each future day` : 'Paid from today’s budget only';
+
+        [1, 2, 3].forEach((i) => {
+          document.getElementById(`confirm-cal-price-${i}`).textContent = '£90';
+          const tag = document.getElementById(`transfer-tag-${i}`);
+          if (tag) {
+            tag.textContent = `£${activeShare}`;
+            gsap.set(tag, { opacity: 0, y: 12, scale: 0.85 });
+          }
+        });
+
+        fromScreen.classList.add('screen--hidden');
+        confirmScreen.classList.remove('screen--hidden');
+        if (phoneFrame) phoneFrame.scrollTop = 0;
+
+        if (window.gsap) {
+          gsap.fromTo(
+            '#screen-confirm .confirm-hero, #screen-confirm .confirm-balance-section, #screen-confirm .confirm-cal-wrap, #screen-confirm .confirm-trip-row, #screen-confirm .confirm-actions',
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: 0.44, stagger: 0.055, ease: 'power3.out' }
+          );
+          gsap.fromTo(
+            '#confirm-check-dot',
+            { scale: 0.6 },
+            { scale: 1, duration: 0.5, ease: 'back.out(2)', delay: 0.16 }
+          );
+        }
+      }
+
+      function runSaveConfirmation() {
+        confirmSaved = true;
+        const targetToday = 16 + activeShare * 3;
+        const targetFuture = 90 - activeShare;
+
+        document.getElementById('confirm-title').textContent = 'Expense Saved';
+        document.getElementById('confirm-subtitle').textContent = '£48 · Food & Drinks';
+        document.getElementById('confirm-balance-label').textContent = 'AVAILABLE TODAY';
+        document.getElementById('confirm-trip-left').textContent = '£286 left on trip';
+        document.getElementById('confirm-primary-label').textContent = 'Done';
+        document.getElementById('confirm-secondary-label').textContent = '↩ Undo';
+        document.getElementById('confirm-redist-caption').textContent =
+          activeShare > 0 ? `£${activeShare} moved from each future day` : 'Deducted from today’s budget';
+
+        if (window.gsap) {
+          gsap.fromTo('#confirm-check-dot', { scale: 0.78 }, { scale: 1, duration: 0.45, ease: 'back.out(2.2)' });
+
+          const balEl = document.getElementById('confirm-balance-num');
+          const counter = { val: 64 };
+          gsap.to(counter, {
+            val: targetToday,
+            duration: 0.65,
+            ease: 'power3.out',
+            onUpdate: () => { balEl.textContent = Math.round(counter.val); }
+          });
+
+          [1, 2, 3].forEach((i, k) => {
+            const pEl = document.getElementById(`confirm-cal-price-${i}`);
+            if (pEl) {
+              const pObj = { val: 90 };
+              gsap.to(pObj, {
+                val: targetFuture,
+                duration: 0.5,
+                delay: k * 0.06,
+                ease: 'power2.out',
+                onUpdate: () => { pEl.textContent = `£${Math.round(pObj.val)}`; }
+              });
+            }
+            const tag = document.getElementById(`transfer-tag-${i}`);
+            if (tag && activeShare > 0) {
+              gsap.timeline({ delay: k * 0.07 })
+                .to(tag, { opacity: 1, y: -16, scale: 1, duration: 0.34, ease: 'back.out(1.7)' })
+                .to(tag, { opacity: 0, y: -28, duration: 0.38, delay: 0.55, ease: 'power2.in' });
+            }
+          });
+        } else {
+          document.getElementById('confirm-balance-num').textContent = targetToday;
+          [1, 2, 3].forEach((i) => {
+            document.getElementById(`confirm-cal-price-${i}`).textContent = `£${targetFuture}`;
+          });
+        }
+      }
+
+      if (saveFromKeypadBtn) {
+        saveFromKeypadBtn.addEventListener('click', () => openConfirmScreen(addExpenseScreen));
+      }
+      if (saveFromAdjustBtn) {
+        saveFromAdjustBtn.addEventListener('click', () => openConfirmScreen(adjustScreen));
+      }
+
+      if (confirmPrimaryBtn) {
+        confirmPrimaryBtn.addEventListener('click', () => {
+          if (!confirmSaved) {
+            runSaveConfirmation();
+          } else {
+            // Done -> return smoothly to Home Dashboard (Screen 01)
+            confirmScreen.classList.add('screen--hidden');
+            homeScreen.classList.remove('screen--hidden');
+            if (phoneFrame) phoneFrame.scrollTop = 0;
+            if (window.gsap) {
+              gsap.fromTo(homeScreen, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.36, ease: 'power2.out' });
+            }
+          }
+        });
+      }
+
+      if (confirmSecondaryBtn) {
+        confirmSecondaryBtn.addEventListener('click', () => {
+          if (confirmSaved) {
+            // Undo -> smoothly return to Review state
+            openConfirmScreen(confirmReturnScreen);
+          } else {
+            // Cancel -> back to previous screen
+            confirmScreen.classList.add('screen--hidden');
+            confirmReturnScreen.classList.remove('screen--hidden');
+            if (phoneFrame) phoneFrame.scrollTop = 0;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
